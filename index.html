@@ -217,6 +217,57 @@ tbody tr:hover{background:color-mix(in srgb,var(--attention) 5%,transparent)}
 }
 .comment-link:hover{border-color:var(--attention);color:var(--attention)}
 .muted-dash{color:var(--muted);font-size:13px}
+.pending-pill{
+  display:inline-flex;align-items:center;
+  padding:4px 9px;border-radius:8px;
+  background:color-mix(in srgb,var(--cashflow) 12%,transparent);
+  color:var(--cashflow);font:600 11.5px/1 var(--head);
+}
+.intro-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 11px;border-radius:9px;
+  border:1px solid color-mix(in srgb,var(--attention) 35%,var(--line));
+  background:color-mix(in srgb,var(--attention) 10%,transparent);
+  color:var(--attention);font:600 12px/1 var(--head);
+  cursor:pointer;transition:background-color .15s,border-color .15s,transform .1s;
+}
+.intro-btn:hover{background:color-mix(in srgb,var(--attention) 18%,transparent);border-color:var(--attention)}
+.intro-btn:active{transform:scale(.97)}
+
+/* Modal */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(15,23,29,.58);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.modal-backdrop[hidden]{display:none}
+.modal-card{
+  width:min(620px,100%);max-height:85vh;display:flex;flex-direction:column;
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 24px 64px rgba(0,0,0,.28);overflow:hidden;
+}
+.modal-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  padding:18px 22px 14px;border-bottom:1px solid var(--line);
+}
+.modal-title{font:700 20px/1.2 var(--head);margin:0 0 6px;color:var(--ink)}
+.modal-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.modal-close{
+  width:34px;height:34px;border-radius:10px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font:700 18px/1 var(--head);
+  cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;
+}
+.modal-close:hover{border-color:var(--attention);color:var(--attention)}
+.modal-body{padding:18px 22px 22px;overflow-y:auto}
+.modal-intro-label{
+  font:700 11.5px/1 var(--head);text-transform:uppercase;letter-spacing:.05em;
+  color:var(--muted);margin-bottom:8px;
+}
+.modal-intro-text{
+  margin:0;padding:14px 16px;border-radius:14px;
+  background:var(--bg);border:1px solid var(--line);
+  color:var(--ink);font:400 15px/1.6 var(--body);white-space:pre-wrap;word-break:break-word;
+}
 
 /* Formula & JSON Info */
 .sim-formula{
@@ -397,10 +448,11 @@ footer strong{color:var(--ink)}
             <th>Manual Score (RanchiMall)</th>
             <th>Score by Views</th>
             <th>X Comment</th>
+            <th>Intro</th>
           </tr>
         </thead>
         <tbody id="students-tbody">
-          <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Loading students.json...</td></tr>
+          <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">Loading students.json...</td></tr>
         </tbody>
       </table>
     </div>
@@ -429,6 +481,23 @@ footer strong{color:var(--ink)}
     </div>
   </section>
 </main>
+
+<!-- Student Introduction Modal -->
+<div class="modal-backdrop" id="intro-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-student-name">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3 class="modal-title" id="modal-student-name">Student Name</h3>
+        <div class="modal-meta" id="modal-student-meta"></div>
+      </div>
+      <button class="modal-close" id="modal-close-btn" type="button" aria-label="Close introduction">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-intro-label">WhatsApp Group Introduction</div>
+      <p class="modal-intro-text" id="modal-student-intro"></p>
+    </div>
+  </div>
+</div>
 
 <footer>
   <strong>Owned &amp; Created by RanchiMall</strong> · In collaboration with Stellar Institute of Technology · Navier Stokes Ecosystem
@@ -486,10 +555,13 @@ function handleToUrl(handle) {
 
 function isStudentPopulated(s) {
   const name = String(s.name || '').trim();
-  const handle = String(s.xHandle || '').trim().replace(/^@+/, '');
   const isPlaceholderName = /^student\s+\d+$/i.test(name);
-  const isPlaceholderHandle = /^student\d+$/i.test(handle);
-  return Boolean(name && handle && !isPlaceholderName && !isPlaceholderHandle);
+  return Boolean(name && !isPlaceholderName);
+}
+
+function isRealHandle(handle) {
+  const clean = String(handle || '').trim().replace(/^@+/, '');
+  return Boolean(clean && !/^student\d+$/i.test(clean));
 }
 
 function render() {
@@ -528,7 +600,7 @@ function render() {
 
   const tbody = document.getElementById('students-tbody');
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">No matching students found.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">No matching students found.</td></tr>';
     return;
   }
 
@@ -538,16 +610,26 @@ function render() {
     const manualPct = Math.round((manual / maxManual) * 100);
     const viewsPct = Math.round((views / maxViews) * 100);
     const displayNum = currentSort === 'id' ? (s.id || idx + 1) : (idx + 1);
-    const handle = s.xHandle ? (String(s.xHandle).startsWith('@') ? s.xHandle : `@${s.xHandle}`) : '—';
+    const hasHandle = isRealHandle(s.xHandle);
+    const handle = hasHandle
+      ? (String(s.xHandle).trim().startsWith('@') ? String(s.xHandle).trim() : `@${String(s.xHandle).trim()}`)
+      : '';
+    const handleCell = hasHandle
+      ? `<a class="x-handle" href="${esc(handleToUrl(handle))}" target="_blank" rel="noopener">${esc(handle)}</a>`
+      : `<span class="pending-pill">X Pending</span>`;
     const commentCell = s.commentUrl
       ? `<a class="comment-link" href="${esc(s.commentUrl)}" target="_blank" rel="noopener">View Post</a>`
+      : `<span class="muted-dash">—</span>`;
+    const hasIntro = Boolean(String(s.intro || '').trim());
+    const introCell = hasIntro
+      ? `<button class="intro-btn" type="button" data-intro-id="${esc(s.id)}">Read Intro</button>`
       : `<span class="muted-dash">—</span>`;
 
     return `
       <tr>
         <td data-label="Rank"><span class="rank-num">${esc(displayNum)}</span></td>
         <td data-label="Student"><span class="student-name">${esc(s.name)}</span></td>
-        <td data-label="X Handle"><a class="x-handle" href="${esc(handleToUrl(handle))}" target="_blank" rel="noopener">${esc(handle)}</a></td>
+        <td data-label="X Handle">${handleCell}</td>
         <td data-label="Manual Score">
           <div class="score-cell">
             <span class="score-badge manual">${formatNum(manual)}</span>
@@ -561,10 +643,53 @@ function render() {
           </div>
         </td>
         <td data-label="X Comment">${commentCell}</td>
+        <td data-label="Intro">${introCell}</td>
       </tr>
     `;
   }).join('');
 }
+
+const introModal = document.getElementById('intro-modal');
+function openIntroModal(studentId) {
+  const students = Array.isArray(appData.students) ? appData.students : [];
+  const s = students.find(item => String(item.id) === String(studentId));
+  if (!s) return;
+
+  document.getElementById('modal-student-name').textContent = s.name || 'Student';
+  const hasHandle = isRealHandle(s.xHandle);
+  const handle = hasHandle
+    ? (String(s.xHandle).trim().startsWith('@') ? String(s.xHandle).trim() : `@${String(s.xHandle).trim()}`)
+    : '';
+
+  const metaParts = [
+    hasHandle
+      ? `<a class="x-handle" href="${esc(handleToUrl(handle))}" target="_blank" rel="noopener">${esc(handle)}</a>`
+      : `<span class="pending-pill">X Pending</span>`,
+    `<span class="score-badge manual">Manual: ${formatNum(s.manualScore)}</span>`,
+    `<span class="score-badge views">Views: ${formatNum(s.views)}</span>`
+  ];
+  document.getElementById('modal-student-meta').innerHTML = metaParts.join('');
+  document.getElementById('modal-student-intro').textContent = String(s.intro || '').trim();
+  introModal.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeIntroModal() {
+  introModal.hidden = true;
+  document.body.style.overflow = '';
+}
+
+document.getElementById('students-tbody').addEventListener('click', e => {
+  const btn = e.target.closest('[data-intro-id]');
+  if (btn) openIntroModal(btn.dataset.introId);
+});
+document.getElementById('modal-close-btn').addEventListener('click', closeIntroModal);
+introModal.addEventListener('click', e => {
+  if (e.target === introModal) closeIntroModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !introModal.hidden) closeIntroModal();
+});
 
 async function loadStudentsJson() {
   try {
