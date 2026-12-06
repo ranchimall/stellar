@@ -429,8 +429,8 @@ footer strong{color:var(--ink)}
     <span class="badge purple">X Post Comment Tracking</span>
     <h2>Student Scoreboard</h2>
     <p class="lead">
-      Students began by commenting on RanchiMall’s <a href="https://x.com/ranchimallFLO/status/2129201785630072936" target="_blank" rel="noopener" style="color:var(--attention);font-weight:600;text-decoration:underline;text-underline-offset:3px;">X post</a>. <strong>RanchiMall Score</strong> and
-      <strong>Score by X Views</strong> are tracked separately below and powered by <code>students.json</code>.
+      Students began by commenting on RanchiMall’s <a href="https://x.com/ranchimallFLO/status/2129201785630072936" target="_blank" rel="noopener" style="color:var(--attention);font-weight:600;text-decoration:underline;text-underline-offset:3px;">X post</a>.
+      RanchiMall assigns quality points (<strong>High: 90</strong> · <strong>Mid: 70</strong> · <strong>Low: 50</strong>) while <strong>X Views</strong> track reach — combining into each student’s <strong>Attention Score</strong>.
     </p>
 
     <div class="toolbar">
@@ -470,10 +470,10 @@ footer strong{color:var(--ink)}
     <h2>Attention Score Framework</h2>
     <p class="lead">
       Adapted from RanchiMall’s <a href="https://ranchimall.github.io/selffunding/" target="_blank" rel="noopener" style="color:var(--attention);font-weight:600;">Self-Funding Systems</a>
-      Attention Score model. RanchiMall assigns tier points (<strong>High = 90</strong>, <strong>Mid = 70</strong>, <strong>Low = 50</strong>) and divides by each student’s <strong>X Views</strong>.
+      Attention Score model. RanchiMall assigns tier points (<strong>High = 90</strong>, <strong>Mid = 70</strong>, <strong>Low = 50</strong>), applies the tier weight (<strong>×3 / ×1 / ×0.1</strong>), and divides by <strong>X Views</strong>.
     </p>
 
-    <div class="sim-formula">Attention Score = RanchiMall Points (High: 90 · Mid: 70 · Low: 50) / X Views</div>
+    <div class="sim-formula">Attention Score = ((High × 3) + (Mid × 1) + (Low × 0.1)) / X Views</div>
 
     <div class="two-col">
       <div class="factor-box">
@@ -592,7 +592,9 @@ function render() {
   const calcAttention = s => {
     const m = Number(s.manualScore) || 0;
     const v = Number(s.views) || 0;
-    return v > 0 ? m / v : 0;
+    if (m <= 0 || v <= 0) return 0;
+    const weight = m >= 90 ? 3 : (m >= 70 ? 1 : 0.1);
+    return (m * weight) / v;
   };
   const maxAttn = Math.max(0.01, ...students.map(calcAttention));
 
