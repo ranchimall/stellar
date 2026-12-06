@@ -232,13 +232,6 @@ tbody tr:hover{background:color-mix(in srgb,var(--attention) 5%,transparent)}
 .factor-box h3{font:700 16px/1.25 var(--head);margin:0 0 6px}
 .factor-box p{margin:0;font-size:14px;color:var(--muted)}
 
-.json-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  margin-top:16px;padding:12px 16px;border-radius:14px;
-  background:var(--bg);border:1px solid var(--line);font-size:13px;color:var(--muted);
-}
-.json-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-
 /* Footer */
 footer{
   text-align:center;color:var(--muted);font-size:13px;
@@ -246,6 +239,67 @@ footer{
   width:min(1200px,100%);margin:0 auto;
 }
 footer strong{color:var(--ink)}
+
+/* Tablet & Mobile Responsive */
+@media (max-width: 720px){
+  html{scroll-padding-top:118px}
+  .top-bar-inner{padding:10px 14px;gap:10px}
+  .brand-group{width:100%;justify-content:space-between;gap:8px}
+  .brand-logo{width:32px;height:32px}
+  .brand-name{font-size:17px}
+  .brand-sub{font-size:11px}
+  .stellar-logo-wrap{padding:3px 8px}
+  .stellar-logo{height:20px}
+  .owner-pill{display:none}
+  .header-nav{
+    width:100%;margin-left:0;
+    justify-content:space-between;gap:6px;
+    overflow-x:auto;scrollbar-width:none;
+  }
+  .header-nav::-webkit-scrollbar{display:none}
+  .header-btn{height:34px;padding:0 10px;font-size:12px;flex:1 1 auto}
+
+  .wrap{padding:16px 12px 48px}
+  .card{border-radius:18px;padding:16px;margin-bottom:16px}
+  .lead{font-size:14.5px}
+
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+  .kpi{padding:12px}
+  .kpi-value{font-size:19px}
+
+  .toolbar{flex-direction:column;align-items:stretch;gap:10px;margin:14px 0}
+  .search-input{max-width:100%;width:100%;font-size:16px;height:42px}
+  .sort-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .pill-btn{height:38px;padding:0 8px;font-size:11.5px;text-align:center}
+
+  /* Card-style rows on mobile (no horizontal scroll) */
+  .table-wrap{border:none;border-radius:0;overflow:visible}
+  table, thead, tbody, tr, td{display:block;width:100%;min-width:0}
+  thead{display:none}
+  tbody tr{
+    background:var(--bg);border:1px solid var(--line);border-radius:16px;
+    padding:12px 14px;margin-bottom:10px;
+  }
+  tbody tr:last-child{margin-bottom:0}
+  tbody td{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:7px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);
+  }
+  tbody td:last-child{border-bottom:none;padding-bottom:0}
+  tbody td:first-child{padding-top:0}
+  tbody td::before{
+    content:attr(data-label);
+    font:700 11.5px/1.2 var(--head);text-transform:uppercase;letter-spacing:.04em;
+    color:var(--muted);flex-shrink:0;
+  }
+  .score-cell{justify-content:flex-end;flex:1}
+  .bar-track{max-width:84px}
+  .two-col{grid-template-columns:1fr;gap:12px}
+}
+@media (max-width: 380px){
+  .kpi-grid{grid-template-columns:1fr}
+  .sort-group{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -491,22 +545,22 @@ function render() {
 
     return `
       <tr>
-        <td><span class="rank-num">${esc(displayNum)}</span></td>
-        <td><span class="student-name">${esc(s.name)}</span></td>
-        <td><a class="x-handle" href="${esc(handleToUrl(handle))}" target="_blank" rel="noopener">${esc(handle)}</a></td>
-        <td>
+        <td data-label="Rank"><span class="rank-num">${esc(displayNum)}</span></td>
+        <td data-label="Student"><span class="student-name">${esc(s.name)}</span></td>
+        <td data-label="X Handle"><a class="x-handle" href="${esc(handleToUrl(handle))}" target="_blank" rel="noopener">${esc(handle)}</a></td>
+        <td data-label="Manual Score">
           <div class="score-cell">
             <span class="score-badge manual">${formatNum(manual)}</span>
             <div class="bar-track"><div class="bar-fill manual" style="width:${manual > 0 ? Math.max(6, manualPct) : 0}%"></div></div>
           </div>
         </td>
-        <td>
+        <td data-label="Views Score">
           <div class="score-cell">
             <span class="score-badge views">${formatNum(views)}</span>
             <div class="bar-track"><div class="bar-fill views" style="width:${views > 0 ? Math.max(6, viewsPct) : 0}%"></div></div>
           </div>
         </td>
-        <td>${commentCell}</td>
+        <td data-label="X Comment">${commentCell}</td>
       </tr>
     `;
   }).join('');
