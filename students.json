@@ -85,9 +85,9 @@
       "id": 9,
       "name": "Hemant Yadav",
       "xHandle": "",
-      "manualScore": 5,
-      "views": 0,
-      "commentUrl": "",
+      "manualScore": 50,
+      "views": 14,
+      "commentUrl": "https://x.com/i_am_Xe0/status/2129554238829379647",
       "intro": "I'm Hemant, a first-year Cybersecurity student at Stellar Institute of Technology . I'm at the beginning of my journey in technology, with a keen interest in learning about Cybersecurity, Blockchain, Web3, and Artificial Intelligence.\n\nAlthough I'm still a beginner in these fields, I'm curious to explore how these technologies work and how they can create real-world opportunities. I'm particularly excited to start learning about Blockchain and gain practical exposure through the RanchiMall project.\nLooking forward to learning new skills, collaborating with like-minded people, and contributing to something meaningful.\n\nExcited to be part of this journey with RanchiMall and the Stellar community.\n Lastly, thank you for giving me this opportunity!"
     },
     {
@@ -155,12 +155,30 @@
     },
     {
       "id": 17,
-      "name": "Prateek Vijay,",
+      "name": "Prateek Vijay",
       "xHandle": "",
       "manualScore": 5,
       "views": 0,
       "commentUrl": "",
       "intro": "I'm Prateek Vijay, a first-year B.Tech Computer Science Engineering student at Stellar Institute of Technology.\n\nI'm passionate about technology and love turning ideas into reality through code. I have hands-on experience in Python, JavaScript, and Web Development, and I've built several personal projects that have helped me develop a practical, problem-solving mindset.\n\nI'm now eager to explore the possibilities of AI, Blockchain, and understand how these technologies can shape the future.\n\nI'm excited to be part of RanchiMall x Stellar Institute of Technology, where I look forward to learning, collaborating, and building innovative solutions.\n\nFor me, coding isn't just about writing programs; it's about creating possibilities.\n\nThank you!"
+    },
+    {
+      "id": 18,
+      "name": "Anshdeep Singh",
+      "xHandle": "",
+      "manualScore": 5,
+      "views": 0,
+      "commentUrl": "",
+      "intro": "I’m Anshdeep Singh. I’m passionate about technology, learning new skills, exploring innovative ideas, and discovering opportunities that can help me grow professionally.\n\nI’m particularly interested in Blockchain Technology, Cryptocurrency, Trading, and Artificial Intelligence. I'm curious about how blockchain works, how decentralized systems are transforming the digital world, and how emerging technologies are shaping the future of finance and business.\n\nI'm excited to learn more about RanchiMall, understand its working model, explore how technology adds value to portfolios, and gain practical industry experience.\n\nAs a first-year Computer Science student specializing in AI & ML, I'm eager to strengthen my technical knowledge, develop problem-solving skills, and learn from experienced professionals. I look forward to contributing with dedication, gaining hands-on experience, and growing through this internship opportunity.\n\nLooking forward to learning, collaborating, and growing with everyone! 🚀🤝"
+    },
+    {
+      "id": 19,
+      "name": "Chhaya Singh",
+      "xHandle": "",
+      "manualScore": 5,
+      "views": 0,
+      "commentUrl": "",
+      "intro": "I am Chhaya.\n\nI am currently pursuing my first year of B.Tech in Computer Science at Stellar Institute of Technology.\n\nI am interested in learning new technologies, especially Blockchain Technology, Artificial Intelligence, and Web Development.\n\nAs a first-year student, I am building my technical knowledge and learning programming concepts. I am eager to improve my skills and gain practical experience.\n\nI came to know about the internship opportunity at Ranchimall, and very very excited to learn about block chain technology , smart contract, and decentralized application.\n\nI am a quick learner, hardworking, and always ready to learn new things.\n\nMy  goal is to get a job at DRDO (Defence Research and Development Organisation) as an AI and ML Engineer and contribute to India's scientific and technological development.\n\nThank you for giving me this opportunity."
     }
   ]
 }
