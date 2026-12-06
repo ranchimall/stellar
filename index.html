@@ -350,17 +350,6 @@ footer strong{color:var(--ink)}
         </tbody>
       </table>
     </div>
-
-    <div class="json-bar">
-      <span id="json-status">Source: <code>students.json</code></span>
-      <div class="json-actions">
-        <button class="pill-btn" id="reload-json-btn" type="button">Reload JSON</button>
-        <label class="pill-btn" style="display:inline-flex;align-items:center;cursor:pointer;">
-          Load Local JSON
-          <input id="local-json-input" type="file" accept=".json,application/json" hidden>
-        </label>
-      </div>
-    </div>
   </section>
 
   <!-- Attention Score Reference -->
@@ -524,16 +513,12 @@ function render() {
 }
 
 async function loadStudentsJson() {
-  const statusEl = document.getElementById('json-status');
   try {
     const res = await fetch(`students.json?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     appData = await res.json();
-    const updated = appData.meta?.lastUpdated ? ` · Updated ${esc(appData.meta.lastUpdated)}` : '';
-    statusEl.innerHTML = `Loaded from <code>students.json</code>${updated}`;
   } catch (err) {
     appData = FALLBACK_DATA;
-    statusEl.innerHTML = `Showing default 17-student template (serve via HTTP/GitHub Pages or use <strong>Load Local JSON</strong> to preview <code>students.json</code>).`;
   }
   render();
 }
@@ -551,24 +536,6 @@ document.querySelectorAll('.pill-btn[data-sort]').forEach(btn => {
     currentSort = btn.dataset.sort;
     render();
   });
-});
-
-document.getElementById('reload-json-btn').addEventListener('click', loadStudentsJson);
-
-document.getElementById('local-json-input').addEventListener('change', e => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      appData = JSON.parse(reader.result);
-      document.getElementById('json-status').innerHTML = `Loaded local file: <code>${esc(file.name)}</code>`;
-      render();
-    } catch (err) {
-      alert('Invalid JSON file. Please check the syntax in students.json.');
-    }
-  };
-  reader.readAsText(file);
 });
 
 loadStudentsJson();
