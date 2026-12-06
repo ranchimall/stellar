@@ -412,9 +412,14 @@ footer strong{color:var(--ink)}
         <div class="kpi-sub">Solana · Pump.fun</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Total Attention Score</div>
+        <div class="kpi-label">Total Manual Score</div>
         <div class="kpi-value attn" id="kpi-manual">0</div>
-        <div class="kpi-sub">RanchiMall Points</div>
+        <div class="kpi-sub">Scored by RanchiMall</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Total Comment Views</div>
+        <div class="kpi-value cons" id="kpi-views">0</div>
+        <div class="kpi-sub">Generated on X post replies</div>
       </div>
     </div>
   </section>
@@ -425,7 +430,7 @@ footer strong{color:var(--ink)}
     <h2>Student Scoreboard</h2>
     <p class="lead">
       Students began by commenting on RanchiMall’s <a href="https://x.com/ranchimallFLO/status/2129201785630072936" target="_blank" rel="noopener" style="color:var(--attention);font-weight:600;text-decoration:underline;text-underline-offset:3px;">X post</a>.
-      Each student’s <strong>Attention Score</strong> is currently based on RanchiMall’s tier points (<strong>High: 90</strong> · <strong>Mid: 70</strong> · <strong>Low: 50</strong>).
+      RanchiMall assigns quality points (<strong>High: 90</strong> · <strong>Mid: 70</strong> · <strong>Low: 50</strong>) while <strong>X Views</strong> track reach — combining into each student’s <strong>Attention Score</strong>.
     </p>
 
     <div class="toolbar">
@@ -433,6 +438,8 @@ footer strong{color:var(--ink)}
       <div class="sort-group">
         <button class="pill-btn active" data-sort="id" type="button">Default Order</button>
         <button class="pill-btn" data-sort="attention" type="button">Sort by Attention Score</button>
+        <button class="pill-btn" data-sort="manual" type="button">Sort by Manual Score</button>
+        <button class="pill-btn" data-sort="views" type="button">Sort by Views</button>
       </div>
     </div>
 
@@ -443,13 +450,15 @@ footer strong{color:var(--ink)}
             <th>#</th>
             <th>Student Name</th>
             <th>X Handle</th>
+            <th>RanchiMall Score</th>
+            <th>Score by X Views</th>
             <th>Attention Score</th>
             <th>X Comment</th>
             <th>Intro</th>
           </tr>
         </thead>
         <tbody id="students-tbody">
-          <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Loading...</td></tr>
+          <tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">Loading...</td></tr>
         </tbody>
       </table>
     </div>
@@ -460,13 +469,13 @@ footer strong{color:var(--ink)}
     <span class="badge">Reference · Self-Funding Attention Model</span>
     <h2>Attention Score Framework</h2>
     <p class="lead">
-      Currently, each student’s <strong>Attention Score</strong> equals their <strong>RanchiMall Points</strong>.
+      Currently, each student’s Attention Score is calculated simply by adding their <strong>RanchiMall Points</strong> and <strong>X Views</strong>.
       Eventually, once enough content and views are generated per student, the scoring will transition to RanchiMall’s
       <a href="https://ranchimall.github.io/selffunding/" target="_blank" rel="noopener" style="color:var(--attention);font-weight:600;">Self-Funding Systems</a>
       Attention Score formula: <code>((High × 3) + (Mid × 1) + (Low × 0.1)) / Total Impressions</code>.
     </p>
 
-    <div class="sim-formula">Attention Score = RanchiMall Points (High: 90 · Mid: 70 · Low: 50)</div>
+    <div class="sim-formula">Attention Score = RanchiMall Points (High: 90 · Mid: 70 · Low: 50) + X Views</div>
 
     <div class="two-col">
       <div class="factor-box">
@@ -474,8 +483,8 @@ footer strong{color:var(--ink)}
         <p><strong>High (90 pts)</strong>, <strong>Mid (70 pts)</strong>, and <strong>Low (50 pts)</strong> based on comment quality, ecosystem insight, and value creation for Navier Stokes.</p>
       </div>
       <div class="factor-box">
-        <h3 style="color:var(--consumption);">2. Future Self-Funding Transition</h3>
-        <p>As students produce more content and generate measurable reach, the full <strong>Self-Funding Attention Score</strong> formula will be activated.</p>
+        <h3 style="color:var(--consumption);">2. X Views</h3>
+        <p>Total views generated on each student’s X comment, added directly to RanchiMall Points for the current <strong>Attention Score</strong>.</p>
       </div>
     </div>
   </section>
@@ -575,10 +584,14 @@ function render() {
     ? `$${(mcap / 1000).toFixed(0)}k USD`
     : `$${formatNum(mcap)} USD`;
 
-  const totalAttention = students.reduce((sum, s) => sum + (Number(s.manualScore) || 0), 0);
-  document.getElementById('kpi-manual').textContent = formatNum(totalAttention);
+  const totalManual = students.reduce((sum, s) => sum + (Number(s.manualScore) || 0), 0);
+  const totalViews = students.reduce((sum, s) => sum + (Number(s.views) || 0), 0);
+  document.getElementById('kpi-manual').textContent = formatNum(totalManual);
+  document.getElementById('kpi-views').textContent = formatNum(totalViews);
 
-  const calcAttention = s => Number(s.manualScore) || 0;
+  const calcAttention = s => {
+    return (Number(s.manualScore) || 0) + (Number(s.views) || 0);
+  };
 
   // Filter & Sort
   const q = searchQuery.trim().toLowerCase();
@@ -590,16 +603,20 @@ function render() {
 
   filtered.sort((a, b) => {
     if (currentSort === 'attention') return calcAttention(b) - calcAttention(a);
+    if (currentSort === 'manual') return (Number(b.manualScore) || 0) - (Number(a.manualScore) || 0);
+    if (currentSort === 'views') return (Number(b.views) || 0) - (Number(a.views) || 0);
     return (Number(a.id) || 0) - (Number(b.id) || 0);
   });
 
   const tbody = document.getElementById('students-tbody');
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">No matching students found.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No matching students found.</td></tr>';
     return;
   }
 
   tbody.innerHTML = filtered.map((s, idx) => {
+    const manual = Number(s.manualScore) || 0;
+    const views = Number(s.views) || 0;
     const attn = calcAttention(s);
     const displayNum = currentSort === 'id' ? (s.id || idx + 1) : (idx + 1);
     const hasHandle = isRealHandle(s.xHandle);
@@ -616,7 +633,7 @@ function render() {
     const introCell = hasIntro
       ? `<button class="intro-btn" type="button" data-intro-id="${esc(s.id)}">Read Intro</button>`
       : `<span class="muted-dash">—</span>`;
-    const attnCell = attn > 0
+    const attnCell = (manual > 0 || views > 0)
       ? `<span class="score-badge attn-final">${formatNum(attn)}</span>`
       : `<span class="muted-dash">—</span>`;
 
@@ -625,6 +642,8 @@ function render() {
         <td data-label="Rank"><span class="rank-num">${esc(displayNum)}</span></td>
         <td data-label="Student"><span class="student-name">${esc(s.name)}</span></td>
         <td data-label="X Handle">${handleCell}</td>
+        <td data-label="Manual Score"><span class="score-badge manual">${formatNum(manual)}</span></td>
+        <td data-label="Views Score"><span class="score-badge views">${formatNum(views)}</span></td>
         <td data-label="Attention Score">${attnCell}</td>
         <td data-label="X Comment">${commentCell}</td>
         <td data-label="Intro">${introCell}</td>
@@ -649,7 +668,8 @@ function openIntroModal(studentId) {
     hasHandle
       ? `<a class="x-handle" href="${esc(handleToUrl(handle))}" target="_blank" rel="noopener">${esc(handle)}</a>`
       : `<span class="pending-pill">X Pending</span>`,
-    `<span class="score-badge attn-final">Attention Score: ${formatNum(s.manualScore)}</span>`
+    `<span class="score-badge manual">Manual: ${formatNum(s.manualScore)}</span>`,
+    `<span class="score-badge views">Views: ${formatNum(s.views)}</span>`
   ];
   document.getElementById('modal-student-meta').innerHTML = metaParts.join('');
   document.getElementById('modal-student-intro').textContent = String(s.intro || '').trim();
