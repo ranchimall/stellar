@@ -469,11 +469,13 @@ footer strong{color:var(--ink)}
     <span class="badge">Reference · Self-Funding Attention Model</span>
     <h2>Attention Score Framework</h2>
     <p class="lead">
-      Adapted from RanchiMall’s <a href="https://ranchimall.github.io/selffunding/" target="_blank" rel="noopener" style="color:var(--attention);font-weight:600;">Self-Funding Systems</a>
-      Attention Score model. RanchiMall assigns tier points (<strong>High = 90</strong>, <strong>Mid = 70</strong>, <strong>Low = 50</strong>), applies the tier weight (<strong>×3 / ×1 / ×0.1</strong>), and divides by <strong>X Views</strong>.
+      Currently, each student’s Attention Score is calculated simply by adding their <strong>RanchiMall Points</strong> and <strong>X Views</strong>.
+      Eventually, once enough content and views are generated per student, the scoring will transition to RanchiMall’s
+      <a href="https://ranchimall.github.io/selffunding/" target="_blank" rel="noopener" style="color:var(--attention);font-weight:600;">Self-Funding Systems</a>
+      Attention Score formula: <code>((High × 3) + (Mid × 1) + (Low × 0.1)) / Total Impressions</code>.
     </p>
 
-    <div class="sim-formula">Attention Score = ((High × 3) + (Mid × 1) + (Low × 0.1)) / X Views</div>
+    <div class="sim-formula">Attention Score = RanchiMall Points (High: 90 · Mid: 70 · Low: 50) + X Views</div>
 
     <div class="two-col">
       <div class="factor-box">
@@ -481,8 +483,8 @@ footer strong{color:var(--ink)}
         <p><strong>High (90 pts)</strong>, <strong>Mid (70 pts)</strong>, and <strong>Low (50 pts)</strong> based on comment quality, ecosystem insight, and value creation for Navier Stokes.</p>
       </div>
       <div class="factor-box">
-        <h3 style="color:var(--consumption);">2. X Views Denominator</h3>
-        <p>Total views generated on each student’s X comment. Dividing RanchiMall Points by X Views produces the final <strong>Attention Score</strong>.</p>
+        <h3 style="color:var(--consumption);">2. X Views</h3>
+        <p>Total views generated on each student’s X comment, added directly to RanchiMall Points for the current <strong>Attention Score</strong>.</p>
       </div>
     </div>
   </section>
@@ -590,11 +592,7 @@ function render() {
   const maxManual = Math.max(1, ...students.map(s => Number(s.manualScore) || 0));
   const maxViews = Math.max(1, ...students.map(s => Number(s.views) || 0));
   const calcAttention = s => {
-    const m = Number(s.manualScore) || 0;
-    const v = Number(s.views) || 0;
-    if (m <= 0 || v <= 0) return 0;
-    const weight = m >= 90 ? 3 : (m >= 70 ? 1 : 0.1);
-    return (m * weight) / v;
+    return (Number(s.manualScore) || 0) + (Number(s.views) || 0);
   };
   const maxAttn = Math.max(0.01, ...students.map(calcAttention));
 
@@ -641,8 +639,8 @@ function render() {
     const introCell = hasIntro
       ? `<button class="intro-btn" type="button" data-intro-id="${esc(s.id)}">Read Intro</button>`
       : `<span class="muted-dash">—</span>`;
-    const attnCell = views > 0
-      ? `<span class="score-badge attn-final">${attn.toFixed(2)}</span>`
+    const attnCell = (manual > 0 || views > 0)
+      ? `<span class="score-badge attn-final">${formatNum(attn)}</span>`
       : `<span class="muted-dash">—</span>`;
 
     return `
