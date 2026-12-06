@@ -435,19 +435,12 @@ footer strong{color:var(--ink)}
 
     <div class="toolbar">
       <input class="search-input" id="search-input" type="search" placeholder="Filter by student name or @handle...">
-      <div class="sort-group">
-        <button class="pill-btn active" data-sort="id" type="button">Default Order</button>
-        <button class="pill-btn" data-sort="attention" type="button">Sort by Attention Score</button>
-        <button class="pill-btn" data-sort="manual" type="button">Sort by Manual Score</button>
-        <button class="pill-btn" data-sort="views" type="button">Sort by Views</button>
-      </div>
     </div>
 
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>#</th>
             <th>Student Name</th>
             <th>X Handle</th>
             <th>RanchiMall Score</th>
@@ -458,7 +451,7 @@ footer strong{color:var(--ink)}
           </tr>
         </thead>
         <tbody id="students-tbody">
-          <tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">Loading...</td></tr>
+          <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">Loading...</td></tr>
         </tbody>
       </table>
     </div>
@@ -593,7 +586,7 @@ function render() {
     return (Number(s.manualScore) || 0) + (Number(s.views) || 0);
   };
 
-  // Filter & Sort
+  // Filter
   const q = searchQuery.trim().toLowerCase();
   const filtered = students.filter(s =>
     !q ||
@@ -601,24 +594,16 @@ function render() {
     String(s.xHandle || '').toLowerCase().includes(q)
   );
 
-  filtered.sort((a, b) => {
-    if (currentSort === 'attention') return calcAttention(b) - calcAttention(a);
-    if (currentSort === 'manual') return (Number(b.manualScore) || 0) - (Number(a.manualScore) || 0);
-    if (currentSort === 'views') return (Number(b.views) || 0) - (Number(a.views) || 0);
-    return (Number(a.id) || 0) - (Number(b.id) || 0);
-  });
-
   const tbody = document.getElementById('students-tbody');
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No matching students found.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">No matching students found.</td></tr>';
     return;
   }
 
-  tbody.innerHTML = filtered.map((s, idx) => {
+  tbody.innerHTML = filtered.map(s => {
     const manual = Number(s.manualScore) || 0;
     const views = Number(s.views) || 0;
     const attn = calcAttention(s);
-    const displayNum = currentSort === 'id' ? (s.id || idx + 1) : (idx + 1);
     const hasHandle = isRealHandle(s.xHandle);
     const handle = hasHandle
       ? (String(s.xHandle).trim().startsWith('@') ? String(s.xHandle).trim() : `@${String(s.xHandle).trim()}`)
@@ -639,7 +624,6 @@ function render() {
 
     return `
       <tr>
-        <td data-label="Rank"><span class="rank-num">${esc(displayNum)}</span></td>
         <td data-label="Student"><span class="student-name">${esc(s.name)}</span></td>
         <td data-label="X Handle">${handleCell}</td>
         <td data-label="Manual Score"><span class="score-badge manual">${formatNum(manual)}</span></td>
@@ -709,15 +693,6 @@ async function loadStudentsJson() {
 document.getElementById('search-input').addEventListener('input', e => {
   searchQuery = e.target.value;
   render();
-});
-
-document.querySelectorAll('.pill-btn[data-sort]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.pill-btn[data-sort]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentSort = btn.dataset.sort;
-    render();
-  });
 });
 
 loadStudentsJson();
