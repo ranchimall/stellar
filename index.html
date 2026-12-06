@@ -202,6 +202,9 @@ tbody tr:hover{background:color-mix(in srgb,var(--attention) 5%,transparent)}
 .score-badge.views{
   background:color-mix(in srgb,var(--consumption) 13%,transparent);color:var(--consumption);
 }
+.score-badge.attn-final{
+  background:color-mix(in srgb,var(--cashflow) 14%,transparent);color:var(--cashflow);
+}
 .bar-track{
   flex:1;max-width:110px;height:7px;border-radius:999px;
   background:var(--bg);border:1px solid var(--line);overflow:hidden;
@@ -209,6 +212,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--attention) 5%,transparent)}
 .bar-fill{height:100%;border-radius:999px;transition:width .35s ease}
 .bar-fill.manual{background:var(--attention)}
 .bar-fill.views{background:var(--consumption)}
+.bar-fill.attn-final{background:var(--cashflow)}
 
 .comment-link{
   display:inline-flex;align-items:center;gap:4px;
@@ -320,7 +324,7 @@ footer strong{color:var(--ink)}
 
   .toolbar{flex-direction:column;align-items:stretch;gap:10px;margin:14px 0}
   .search-input{flex:0 0 auto;max-width:100%;width:100%;font-size:16px;height:42px}
-  .sort-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .sort-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .pill-btn{height:38px;padding:0 8px;font-size:11.5px;text-align:center}
 
   /* Card-style rows on mobile (no horizontal scroll) */
@@ -426,13 +430,14 @@ footer strong{color:var(--ink)}
     <h2>Student Scoreboard</h2>
     <p class="lead">
       Students began by commenting on RanchiMall’s X post. <strong>Manual Score (RanchiMall)</strong> and
-      <strong>Score by Views</strong> are tracked separately below and powered by <code>students.json</code>.
+      <strong>Score by X Views</strong> are tracked separately below and powered by <code>students.json</code>.
     </p>
 
     <div class="toolbar">
       <input class="search-input" id="search-input" type="search" placeholder="Filter by student name or @handle...">
       <div class="sort-group">
         <button class="pill-btn active" data-sort="id" type="button">Default Order</button>
+        <button class="pill-btn" data-sort="attention" type="button">Sort by Attention Score</button>
         <button class="pill-btn" data-sort="manual" type="button">Sort by Manual Score</button>
         <button class="pill-btn" data-sort="views" type="button">Sort by Views</button>
       </div>
@@ -446,13 +451,14 @@ footer strong{color:var(--ink)}
             <th>Student Name</th>
             <th>X Handle</th>
             <th>Manual Score (RanchiMall)</th>
-            <th>Score by Views</th>
+            <th>Score by X Views</th>
+            <th>Attention Score</th>
             <th>X Comment</th>
             <th>Intro</th>
           </tr>
         </thead>
         <tbody id="students-tbody">
-          <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">Loading students.json...</td></tr>
+          <tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">Loading students.json...</td></tr>
         </tbody>
       </table>
     </div>
@@ -463,20 +469,20 @@ footer strong{color:var(--ink)}
     <span class="badge">Reference · Self-Funding Attention Model</span>
     <h2>Attention Score Framework</h2>
     <p class="lead">
-      Inspired by RanchiMall’s <a href="https://ranchimall.github.io/selffunding/" target="_blank" rel="noopener" style="color:var(--attention);font-weight:600;">Self-Funding Systems</a>
-      Attention Score model. For now, Manual Scores and Comment Views are recorded separately before combining them into a unified Attention Score formula.
+      Adapted from RanchiMall’s <a href="https://ranchimall.github.io/selffunding/" target="_blank" rel="noopener" style="color:var(--attention);font-weight:600;">Self-Funding Systems</a>
+      Attention Score model. RanchiMall assigns tier points (<strong>High = 90</strong>, <strong>Mid = 70</strong>, <strong>Low = 50</strong>) and divides by each student’s <strong>X Views</strong>.
     </p>
 
-    <div class="sim-formula">Attention Score = ((High * 3) + (Medium * 1) + (Low * 0.1)) / Total Impressions</div>
+    <div class="sim-formula">Attention Score = RanchiMall Points (High: 90 · Mid: 70 · Low: 50) / X Views</div>
 
     <div class="two-col">
       <div class="factor-box">
-        <h3 style="color:var(--attention);">1. Manual Score (RanchiMall)</h3>
-        <p>Qualitative evaluation by RanchiMall of each student’s comment quality, ecosystem insight, and value creation for Navier Stokes.</p>
+        <h3 style="color:var(--attention);">1. RanchiMall Points (90 / 70 / 50)</h3>
+        <p><strong>High (90 pts)</strong>, <strong>Mid (70 pts · Class 1)</strong>, and <strong>Low (50 pts · Class 2)</strong> based on comment quality, ecosystem insight, and value creation for Navier Stokes.</p>
       </div>
       <div class="factor-box">
-        <h3 style="color:var(--consumption);">2. Score by Views</h3>
-        <p>Quantitative reach measured from the total views generated by each student’s comment on RanchiMall’s X post.</p>
+        <h3 style="color:var(--consumption);">2. X Views Denominator</h3>
+        <p>Total views generated on each student’s X comment. Dividing RanchiMall Points by X Views produces the final <strong>Attention Score</strong>.</p>
       </div>
     </div>
   </section>
@@ -583,6 +589,12 @@ function render() {
 
   const maxManual = Math.max(1, ...students.map(s => Number(s.manualScore) || 0));
   const maxViews = Math.max(1, ...students.map(s => Number(s.views) || 0));
+  const calcAttention = s => {
+    const m = Number(s.manualScore) || 0;
+    const v = Number(s.views) || 0;
+    return v > 0 ? m / v : 0;
+  };
+  const maxAttn = Math.max(0.01, ...students.map(calcAttention));
 
   // Filter & Sort
   const q = searchQuery.trim().toLowerCase();
@@ -593,6 +605,7 @@ function render() {
   );
 
   filtered.sort((a, b) => {
+    if (currentSort === 'attention') return calcAttention(b) - calcAttention(a);
     if (currentSort === 'manual') return (Number(b.manualScore) || 0) - (Number(a.manualScore) || 0);
     if (currentSort === 'views') return (Number(b.views) || 0) - (Number(a.views) || 0);
     return (Number(a.id) || 0) - (Number(b.id) || 0);
@@ -600,15 +613,17 @@ function render() {
 
   const tbody = document.getElementById('students-tbody');
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">No matching students found.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No matching students found.</td></tr>';
     return;
   }
 
   tbody.innerHTML = filtered.map((s, idx) => {
     const manual = Number(s.manualScore) || 0;
     const views = Number(s.views) || 0;
+    const attn = calcAttention(s);
     const manualPct = Math.round((manual / maxManual) * 100);
     const viewsPct = Math.round((views / maxViews) * 100);
+    const attnPct = Math.round((attn / maxAttn) * 100);
     const displayNum = currentSort === 'id' ? (s.id || idx + 1) : (idx + 1);
     const hasHandle = isRealHandle(s.xHandle);
     const handle = hasHandle
@@ -624,24 +639,18 @@ function render() {
     const introCell = hasIntro
       ? `<button class="intro-btn" type="button" data-intro-id="${esc(s.id)}">Read Intro</button>`
       : `<span class="muted-dash">—</span>`;
+    const attnCell = views > 0
+      ? `<span class="score-badge attn-final">${attn.toFixed(2)}</span>`
+      : `<span class="muted-dash">—</span>`;
 
     return `
       <tr>
         <td data-label="Rank"><span class="rank-num">${esc(displayNum)}</span></td>
         <td data-label="Student"><span class="student-name">${esc(s.name)}</span></td>
         <td data-label="X Handle">${handleCell}</td>
-        <td data-label="Manual Score">
-          <div class="score-cell">
-            <span class="score-badge manual">${formatNum(manual)}</span>
-            <div class="bar-track"><div class="bar-fill manual" style="width:${manual > 0 ? Math.max(6, manualPct) : 0}%"></div></div>
-          </div>
-        </td>
-        <td data-label="Views Score">
-          <div class="score-cell">
-            <span class="score-badge views">${formatNum(views)}</span>
-            <div class="bar-track"><div class="bar-fill views" style="width:${views > 0 ? Math.max(6, viewsPct) : 0}%"></div></div>
-          </div>
-        </td>
+        <td data-label="Manual Score"><span class="score-badge manual">${formatNum(manual)}</span></td>
+        <td data-label="Views Score"><span class="score-badge views">${formatNum(views)}</span></td>
+        <td data-label="Attention Score">${attnCell}</td>
         <td data-label="X Comment">${commentCell}</td>
         <td data-label="Intro">${introCell}</td>
       </tr>
