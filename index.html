@@ -318,7 +318,7 @@ footer strong{color:var(--ink)}
   <!-- Scoreboard -->
   <section class="card" id="scoreboard">
     <span class="badge purple">X Post Comment Tracking</span>
-    <h2>17-Student Scoreboard</h2>
+    <h2>Student Scoreboard</h2>
     <p class="lead">
       Students began by commenting on RanchiMall’s X post. <strong>Manual Score (RanchiMall)</strong> and
       <strong>Score by Views</strong> are tracked separately below and powered by <code>students.json</code>.
@@ -327,7 +327,7 @@ footer strong{color:var(--ink)}
     <div class="toolbar">
       <input class="search-input" id="search-input" type="search" placeholder="Filter by student name or @handle...">
       <div class="sort-group">
-        <button class="pill-btn active" data-sort="id" type="button">Default (#1–17)</button>
+        <button class="pill-btn active" data-sort="id" type="button">Default Order</button>
         <button class="pill-btn" data-sort="manual" type="button">Sort by Manual Score</button>
         <button class="pill-btn" data-sort="views" type="button">Sort by Views</button>
       </div>
@@ -441,8 +441,17 @@ function handleToUrl(handle) {
   return clean ? `https://x.com/${encodeURIComponent(clean)}` : '#';
 }
 
+function isStudentPopulated(s) {
+  const name = String(s.name || '').trim();
+  const handle = String(s.xHandle || '').trim().replace(/^@+/, '');
+  const isPlaceholderName = /^student\s+\d+$/i.test(name);
+  const isPlaceholderHandle = /^student\d+$/i.test(handle);
+  return Boolean(name && handle && !isPlaceholderName && !isPlaceholderHandle);
+}
+
 function render() {
-  const students = Array.isArray(appData.students) ? appData.students : [];
+  const allStudents = Array.isArray(appData.students) ? appData.students : [];
+  const students = allStudents.filter(isStudentPopulated);
   const meta = appData.meta || {};
 
   // KPIs
