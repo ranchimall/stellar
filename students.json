@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "title": "Stellar × RanchiMall — Navier Stokes Attention Tracker",
+    "owner": "RanchiMall",
+    "partner": "Stellar Institute of Technology",
+    "ecosystem": "Navier Stokes (Solana · Pump.fun)",
+    "marketCapUsd": 407000,
+    "xPostUrl": "",
+    "lastUpdated": "2026-12-06"
+  },
+  "students": [
+    {
+      "id": 1,
+      "name": "Student 1",
+      "xHandle": "@student1",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    },
+    {
+      "id": 2,
+      "name": "Student 2",
+      "xHandle": "@student2",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    },
+    {
+      "id": 3,
+      "name": "Student 3",
+      "xHandle": "@student3",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    },
+    {
+      "id": 4,
+      "name": "Student 4",
+      "xHandle": "@student4",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    },
+    {
+      "id": 5,
+      "name": "Student 5",
+      "xHandle": "@student5",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    },
+    {
+      "id": 6,
+      "name": "Student 6",
+      "xHandle": "@student6",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    },
+    {
+      "id": 7,
+      "name": "Student 7",
+      "xHandle": "@student7",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    },
+    {
+      "id": 8,
+      "name": "Student 8",
+      "xHandle": "@student8",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    },
+    {
+      "id": 9,
+      "name": "Student 9",
+      "xHandle": "@student9",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    },
+    {
+      "id": 10,
+      "name": "Student 10",
+      "xHandle": "@student10",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    },
+    {
+      "id": 11,
+      "name": "Student 11",
+      "xHandle": "@student11",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    },
+    {
+      "id": 12,
+      "name": "Student 12",
+      "xHandle": "@student12",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    },
+    {
+      "id": 13,
+      "name": "Student 13",
+      "xHandle": "@student13",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    },
+    {
+      "id": 14,
+      "name": "Student 14",
+      "xHandle": "@student14",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    },
+    {
+      "id": 15,
+      "name": "Student 15",
+      "xHandle": "@student15",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    },
+    {
+      "id": 16,
+      "name": "Student 16",
+      "xHandle": "@student16",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    },
+    {
+      "id": 17,
+      "name": "Student 17",
+      "xHandle": "@student17",
+      "manualScore": 0,
+      "views": 0,
+      "commentUrl": ""
+    }
+  ]
+}

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stellar — RanchiMall Attention Scoreboard · Navier Stokes</title>
+<link rel="icon" type="image/png" href="assets/ranchimall-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('theme');
+    var p=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+    document.documentElement.setAttribute('data-theme',s||p);
+  }catch(e){}
+})();
+</script>
+<style>
+:root{
+  --bg:#EEF2F5; --surface:#FFFFFF; --ink:#13202B; --muted:#5B6B78; --line:#DCE3E8;
+  --attention:#0E7C86; --consumption:#4B52D6; --cashflow:#C26A0A; --denom:#A21CAF; --accent:var(--attention);
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F171D; --surface:#17222A; --ink:#E8EEF2; --muted:#93A4B0; --line:#26343E;
+    --attention:#3CC4CF; --consumption:#8B91F5; --cashflow:#F0A24C; --denom:#E879F9; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F171D; --surface:#17222A; --ink:#E8EEF2; --muted:#93A4B0; --line:#26343E;
+  --attention:#3CC4CF; --consumption:#8B91F5; --cashflow:#F0A24C; --denom:#E879F9; color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#EEF2F5; --surface:#FFFFFF; --ink:#13202B; --muted:#5B6B78; --line:#DCE3E8;
+  --attention:#0E7C86; --consumption:#4B52D6; --cashflow:#C26A0A; --denom:#A21CAF; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(circle at 18% 0%, rgba(14,124,134,.10), transparent 28rem),linear-gradient(180deg,var(--surface) 0%,var(--bg) 42rem);
+  color:var(--ink);
+  font:400 16px/1.55 var(--body);
+  transition:background-color .2s ease,color .2s ease;
+  min-height:100vh;
+}
+
+/* Top Bar */
+.top-bar{
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:100;
+  transition:background-color .2s ease,border-color .2s ease;
+}
+.top-bar-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px clamp(16px,3vw,32px);
+  width:min(1200px,100%);margin:0 auto;flex-wrap:wrap;
+}
+.brand-group{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);user-select:none}
+.brand-logo{width:38px;height:38px;border-radius:50%;display:block;object-fit:contain;flex-shrink:0}
+.brand-name{font:700 19px/1.15 var(--head);letter-spacing:-.02em;color:var(--ink)}
+.brand-sub{font:500 11.5px/1.2 var(--body);color:var(--muted)}
+.collab-x{font:700 14px/1 var(--head);color:var(--muted);padding:0 2px}
+.stellar-logo-wrap{
+  display:inline-flex;align-items:center;
+  padding:4px 10px;border-radius:10px;
+  background:#FFFFFF;border:1px solid var(--line);
+}
+.stellar-logo{height:24px;width:auto;display:block;object-fit:contain}
+.owner-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:999px;
+  background:color-mix(in srgb,var(--attention) 12%,transparent);
+  color:var(--attention);
+  font:700 11px/1 var(--head);letter-spacing:.04em;text-transform:uppercase;
+}
+
+.header-nav{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
+.header-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:36px;padding:0 13px;border-radius:11px;
+  border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  font:600 13px/1 var(--head);letter-spacing:-.01em;text-decoration:none;
+  cursor:pointer;white-space:nowrap;
+  transition:border-color .15s,color .15s,background-color .15s,transform .1s;
+}
+.header-btn:hover{border-color:var(--attention);color:var(--attention);transform:translateY(-1px)}
+.header-btn:active{transform:scale(.97)}
+
+/* Main Container */
+.wrap{width:min(1200px,100%);margin:0 auto;padding:28px clamp(16px,3vw,32px) 64px}
+
+/* Cards */
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:24px;
+  padding:clamp(20px,3vw,30px);
+  box-shadow:0 20px 54px rgba(19,32,43,.06);
+  margin-bottom:24px;
+}
+:root[data-theme="dark"] .card{box-shadow:0 20px 54px rgba(0,0,0,.28)}
+
+/* Hero */
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:9px;
+  font:700 11.5px/1 var(--head);text-transform:uppercase;letter-spacing:.05em;
+  background:color-mix(in srgb,var(--attention) 14%,transparent);color:var(--attention);
+  margin-bottom:12px;
+}
+.badge.purple{background:color-mix(in srgb,var(--consumption) 14%,transparent);color:var(--consumption)}
+.badge.amber{background:color-mix(in srgb,var(--cashflow) 14%,transparent);color:var(--cashflow)}
+
+h1{font:700 clamp(26px,3.6vw,38px)/1.12 var(--head);letter-spacing:-.025em;margin:0 0 10px}
+h2{font:700 clamp(20px,2.4vw,26px)/1.2 var(--head);letter-spacing:-.02em;margin:0 0 8px}
+.lead{color:var(--muted);font-size:15.5px;max-width:72ch;margin:0}
+
+/* KPI Grid */
+.kpi-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:14px;margin-top:22px;
+}
+.kpi{
+  background:var(--bg);border:1px solid var(--line);border-radius:16px;
+  padding:14px 16px;
+}
+.kpi-label{font:600 12px/1.2 var(--head);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
+.kpi-value{font:700 22px/1.15 var(--head);color:var(--ink)}
+.kpi-value.attn{color:var(--attention)}
+.kpi-value.cons{color:var(--consumption)}
+.kpi-value.cash{color:var(--cashflow)}
+.kpi-sub{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* Controls & Toolbar */
+.toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;margin:18px 0 16px;
+}
+.search-input{
+  flex:1 1 240px;max-width:340px;height:40px;padding:0 14px;
+  border-radius:12px;border:1.5px solid var(--line);
+  background:var(--bg);color:var(--ink);font:500 14px/1 var(--body);
+  outline:none;transition:border-color .15s;
+}
+.search-input:focus{border-color:var(--attention)}
+.sort-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill-btn{
+  height:36px;padding:0 13px;border-radius:10px;
+  border:1.5px solid var(--line);background:var(--bg);color:var(--muted);
+  font:600 12.5px/1 var(--head);cursor:pointer;transition:all .15s;
+}
+.pill-btn:hover{border-color:var(--attention);color:var(--ink)}
+.pill-btn.active{
+  background:var(--attention);border-color:var(--attention);color:#FFFFFF;
+}
+:root[data-theme="dark"] .pill-btn.active{color:#0F171D}
+
+/* Table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:680px}
+thead th{
+  text-align:left;padding:12px 14px;
+  background:var(--bg);color:var(--muted);
+  font:700 12px/1.2 var(--head);text-transform:uppercase;letter-spacing:.04em;
+  border-bottom:1px solid var(--line);white-space:nowrap;
+}
+tbody td{
+  padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:middle;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:color-mix(in srgb,var(--attention) 5%,transparent)}
+
+.rank-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:8px;
+  background:var(--bg);border:1px solid var(--line);
+  font:700 12.5px/1 var(--head);color:var(--muted);
+}
+.student-name{font:600 15px/1.3 var(--body);color:var(--ink)}
+.x-handle{
+  display:inline-flex;align-items:center;gap:4px;
+  color:var(--attention);text-decoration:none;font:600 13.5px/1 var(--body);
+}
+.x-handle:hover{text-decoration:underline}
+
+.score-cell{display:flex;align-items:center;gap:10px}
+.score-badge{
+  display:inline-flex;align-items:center;justify-content:center;min-width:64px;
+  padding:5px 10px;border-radius:9px;font:700 13.5px/1 var(--head);
+}
+.score-badge.manual{
+  background:color-mix(in srgb,var(--attention) 13%,transparent);color:var(--attention);
+}
+.score-badge.views{
+  background:color-mix(in srgb,var(--consumption) 13%,transparent);color:var(--consumption);
+}
+.bar-track{
+  flex:1;max-width:110px;height:7px;border-radius:999px;
+  background:var(--bg);border:1px solid var(--line);overflow:hidden;
+}
+.bar-fill{height:100%;border-radius:999px;transition:width .35s ease}
+.bar-fill.manual{background:var(--attention)}
+.bar-fill.views{background:var(--consumption)}
+
+.comment-link{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:5px 10px;border-radius:8px;border:1px solid var(--line);
+  color:var(--ink);text-decoration:none;font:600 12px/1 var(--head);
+}
+.comment-link:hover{border-color:var(--attention);color:var(--attention)}
+.muted-dash{color:var(--muted);font-size:13px}
+
+/* Formula & JSON Info */
+.sim-formula{
+  margin:14px 0;padding:12px 16px;border-radius:12px;
+  background:var(--bg);border:1px dashed color-mix(in srgb,var(--attention) 45%,var(--line));
+  font:600 13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:var(--attention);overflow-x:auto;
+}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.factor-box{
+  padding:16px 18px;border-radius:16px;background:var(--bg);border:1px solid var(--line);
+}
+.factor-box h3{font:700 16px/1.25 var(--head);margin:0 0 6px}
+.factor-box p{margin:0;font-size:14px;color:var(--muted)}
+
+.json-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:16px;padding:12px 16px;border-radius:14px;
+  background:var(--bg);border:1px solid var(--line);font-size:13px;color:var(--muted);
+}
+.json-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Footer */
+footer{
+  text-align:center;color:var(--muted);font-size:13px;
+  padding:18px 16px 32px;border-top:1px solid var(--line);
+  width:min(1200px,100%);margin:0 auto;
+}
+footer strong{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <div class="brand-group">
+      <a class="brand" href="#overview">
+        <img class="brand-logo" src="assets/ranchimall-logo.png" alt="RanchiMall Logo">
+        <div>
+          <div class="brand-name">RanchiMall</div>
+          <div class="brand-sub">Owned &amp; Created by RanchiMall</div>
+        </div>
+      </a>
+      <span class="collab-x" aria-hidden="true">×</span>
+      <div class="stellar-logo-wrap" title="Stellar Institute of Technology">
+        <img class="stellar-logo" src="assets/stellar-logo.png" alt="Stellar Institute of Technology Logo">
+      </div>
+      <span class="owner-pill">Stellar Campaign</span>
+    </div>
+
+    <nav class="header-nav" aria-label="Page navigation">
+      <a class="header-btn" href="#overview">Overview</a>
+      <a class="header-btn" href="#scoreboard">Scoreboard</a>
+      <a class="header-btn" href="#formula">Attention Formula</a>
+      <button class="header-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Overview -->
+  <section class="card" id="overview">
+    <div class="hero-top">
+      <div>
+        <span class="badge">Attention Creation · Navier Stokes Ecosystem</span>
+        <h1>Stellar Attention Scoreboard</h1>
+        <p class="lead">
+          A collaboration between <strong>17 students from Stellar Institute of Technology</strong> and <strong>RanchiMall</strong>
+          to drive attention and value growth for the <strong>Navier Stokes</strong> ecosystem — a Solana token created on
+          <strong>Pump.fun</strong> with a current <strong>$407k USD market cap</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Participating Students</div>
+        <div class="kpi-value" id="kpi-students">17</div>
+        <div class="kpi-sub">Stellar Institute of Technology</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Navier Stokes Market Cap</div>
+        <div class="kpi-value cash" id="kpi-mcap">$407k USD</div>
+        <div class="kpi-sub">Solana · Pump.fun</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Total Manual Score</div>
+        <div class="kpi-value attn" id="kpi-manual">0</div>
+        <div class="kpi-sub">Scored by RanchiMall</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Total Comment Views</div>
+        <div class="kpi-value cons" id="kpi-views">0</div>
+        <div class="kpi-sub">Generated on X post replies</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scoreboard -->
+  <section class="card" id="scoreboard">
+    <span class="badge purple">X Post Comment Tracking</span>
+    <h2>17-Student Scoreboard</h2>
+    <p class="lead">
+      Students began by commenting on RanchiMall’s X post. <strong>Manual Score (RanchiMall)</strong> and
+      <strong>Score by Views</strong> are tracked separately below and powered by <code>students.json</code>.
+    </p>
+
+    <div class="toolbar">
+      <input class="search-input" id="search-input" type="search" placeholder="Filter by student name or @handle...">
+      <div class="sort-group">
+        <button class="pill-btn active" data-sort="id" type="button">Default (#1–17)</button>
+        <button class="pill-btn" data-sort="manual" type="button">Sort by Manual Score</button>
+        <button class="pill-btn" data-sort="views" type="button">Sort by Views</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Student Name</th>
+            <th>X Handle</th>
+            <th>Manual Score (RanchiMall)</th>
+            <th>Score by Views</th>
+            <th>X Comment</th>
+          </tr>
+        </thead>
+        <tbody id="students-tbody">
+          <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Loading students.json...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="json-bar">
+      <span id="json-status">Source: <code>students.json</code></span>
+      <div class="json-actions">
+        <button class="pill-btn" id="reload-json-btn" type="button">Reload JSON</button>
+        <label class="pill-btn" style="display:inline-flex;align-items:center;cursor:pointer;">
+          Load Local JSON
+          <input id="local-json-input" type="file" accept=".json,application/json" hidden>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Attention Score Reference -->
+  <section class="card" id="formula">
+    <span class="badge">Reference · Self-Funding Attention Model</span>
+    <h2>Attention Score Framework</h2>
+    <p class="lead">
+      Inspired by RanchiMall’s <a href="https://ranchimall.github.io/selffunding/" target="_blank" rel="noopener" style="color:var(--attention);font-weight:600;">Self-Funding Systems</a>
+      Attention Score model. For now, Manual Scores and Comment Views are recorded separately before combining them into a unified Attention Score formula.
+    </p>
+
+    <div class="sim-formula">Attention Score = ((High * 3) + (Medium * 1) + (Low * 0.1)) / Total Impressions</div>
+
+    <div class="two-col">
+      <div class="factor-box">
+        <h3 style="color:var(--attention);">1. Manual Score (RanchiMall)</h3>
+        <p>Qualitative evaluation by RanchiMall of each student’s comment quality, ecosystem insight, and value creation for Navier Stokes.</p>
+      </div>
+      <div class="factor-box">
+        <h3 style="color:var(--consumption);">2. Score by Views</h3>
+        <p>Quantitative reach measured from the total views generated by each student’s comment on RanchiMall’s X post.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>Owned &amp; Created by RanchiMall</strong> · In collaboration with Stellar Institute of Technology · Navier Stokes Ecosystem
+</footer>
+
+<script>
+// Theme toggle
+(function(){
+  const btn = document.getElementById('theme-toggle');
+  function syncLabel(){
+    const t = document.documentElement.getAttribute('data-theme') || 'light';
+    btn.textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+  }
+  syncLabel();
+  btn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || 'light';
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e) {}
+    syncLabel();
+  });
+})();
+
+// Fallback data if opened via file:// where fetch('students.json') is blocked by browser CORS
+const FALLBACK_DATA = {
+  meta: { marketCapUsd: 407000, lastUpdated: '2026-12-06' },
+  students: Array.from({ length: 17 }, (_, i) => ({
+    id: i + 1,
+    name: `Student ${i + 1}`,
+    xHandle: `@student${i + 1}`,
+    manualScore: 0,
+    views: 0,
+    commentUrl: ''
+  }))
+};
+
+let appData = FALLBACK_DATA;
+let currentSort = 'id';
+let searchQuery = '';
+
+function esc(str) {
+  return String(str ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function formatNum(n) {
+  return Number(n || 0).toLocaleString('en-US');
+}
+
+function handleToUrl(handle) {
+  const clean = String(handle || '').replace(/^@+/, '').trim();
+  return clean ? `https://x.com/${encodeURIComponent(clean)}` : '#';
+}
+
+function render() {
+  const students = Array.isArray(appData.students) ? appData.students : [];
+  const meta = appData.meta || {};
+
+  // KPIs
+  document.getElementById('kpi-students').textContent = students.length;
+  const mcap = Number(meta.marketCapUsd || 407000);
+  document.getElementById('kpi-mcap').textContent = mcap >= 1000
+    ? `$${(mcap / 1000).toFixed(0)}k USD`
+    : `$${formatNum(mcap)} USD`;
+
+  const totalManual = students.reduce((sum, s) => sum + (Number(s.manualScore) || 0), 0);
+  const totalViews = students.reduce((sum, s) => sum + (Number(s.views) || 0), 0);
+  document.getElementById('kpi-manual').textContent = formatNum(totalManual);
+  document.getElementById('kpi-views').textContent = formatNum(totalViews);
+
+  const maxManual = Math.max(1, ...students.map(s => Number(s.manualScore) || 0));
+  const maxViews = Math.max(1, ...students.map(s => Number(s.views) || 0));
+
+  // Filter & Sort
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = students.filter(s =>
+    !q ||
+    String(s.name || '').toLowerCase().includes(q) ||
+    String(s.xHandle || '').toLowerCase().includes(q)
+  );
+
+  filtered.sort((a, b) => {
+    if (currentSort === 'manual') return (Number(b.manualScore) || 0) - (Number(a.manualScore) || 0);
+    if (currentSort === 'views') return (Number(b.views) || 0) - (Number(a.views) || 0);
+    return (Number(a.id) || 0) - (Number(b.id) || 0);
+  });
+
+  const tbody = document.getElementById('students-tbody');
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">No matching students found.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((s, idx) => {
+    const manual = Number(s.manualScore) || 0;
+    const views = Number(s.views) || 0;
+    const manualPct = Math.round((manual / maxManual) * 100);
+    const viewsPct = Math.round((views / maxViews) * 100);
+    const displayNum = currentSort === 'id' ? (s.id || idx + 1) : (idx + 1);
+    const handle = s.xHandle ? (String(s.xHandle).startsWith('@') ? s.xHandle : `@${s.xHandle}`) : '—';
+    const commentCell = s.commentUrl
+      ? `<a class="comment-link" href="${esc(s.commentUrl)}" target="_blank" rel="noopener">View Post</a>`
+      : `<span class="muted-dash">—</span>`;
+
+    return `
+      <tr>
+        <td><span class="rank-num">${esc(displayNum)}</span></td>
+        <td><span class="student-name">${esc(s.name)}</span></td>
+        <td><a class="x-handle" href="${esc(handleToUrl(handle))}" target="_blank" rel="noopener">${esc(handle)}</a></td>
+        <td>
+          <div class="score-cell">
+            <span class="score-badge manual">${formatNum(manual)}</span>
+            <div class="bar-track"><div class="bar-fill manual" style="width:${manual > 0 ? Math.max(6, manualPct) : 0}%"></div></div>
+          </div>
+        </td>
+        <td>
+          <div class="score-cell">
+            <span class="score-badge views">${formatNum(views)}</span>
+            <div class="bar-track"><div class="bar-fill views" style="width:${views > 0 ? Math.max(6, viewsPct) : 0}%"></div></div>
+          </div>
+        </td>
+        <td>${commentCell}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function loadStudentsJson() {
+  const statusEl = document.getElementById('json-status');
+  try {
+    const res = await fetch(`students.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    appData = await res.json();
+    const updated = appData.meta?.lastUpdated ? ` · Updated ${esc(appData.meta.lastUpdated)}` : '';
+    statusEl.innerHTML = `Loaded from <code>students.json</code>${updated}`;
+  } catch (err) {
+    appData = FALLBACK_DATA;
+    statusEl.innerHTML = `Showing default 17-student template (serve via HTTP/GitHub Pages or use <strong>Load Local JSON</strong> to preview <code>students.json</code>).`;
+  }
+  render();
+}
+
+// Event listeners
+document.getElementById('search-input').addEventListener('input', e => {
+  searchQuery = e.target.value;
+  render();
+});
+
+document.querySelectorAll('.pill-btn[data-sort]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pill-btn[data-sort]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentSort = btn.dataset.sort;
+    render();
+  });
+});
+
+document.getElementById('reload-json-btn').addEventListener('click', loadStudentsJson);
+
+document.getElementById('local-json-input').addEventListener('change', e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      appData = JSON.parse(reader.result);
+      document.getElementById('json-status').innerHTML = `Loaded local file: <code>${esc(file.name)}</code>`;
+      render();
+    } catch (err) {
+      alert('Invalid JSON file. Please check the syntax in students.json.');
+    }
+  };
+  reader.readAsText(file);
+});
+
+loadStudentsJson();
+</script>
+</body>
+</html>
