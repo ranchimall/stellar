@@ -11,73 +11,73 @@
   "students": [
     {
       "id": 1,
-      "name": "Student 1",
-      "xHandle": "@student1",
-      "manualScore": 0,
+      "name": "Divya Mhatre",
+      "xHandle": "@DivyaMhatre_",
+      "manualScore": 5,
       "views": 0,
-      "commentUrl": ""
+      "commentUrl": "https://x.com/DivyaMhatre_/status/2129425070523384140"
     },
     {
       "id": 2,
-      "name": "Student 2",
-      "xHandle": "@student2",
-      "manualScore": 0,
+      "name": "Monika Gore",
+      "xHandle": "@MonikaGore7",
+      "manualScore": 5,
       "views": 0,
-      "commentUrl": ""
+      "commentUrl": "https://x.com/MonikaGore7/status/2129221845740351818"
     },
     {
       "id": 3,
-      "name": "Student 3",
-      "xHandle": "@student3",
-      "manualScore": 0,
+      "name": "Aansi Singh",
+      "xHandle": "@AansiSingh",
+      "manualScore": 5,
       "views": 0,
-      "commentUrl": ""
+      "commentUrl": "https://x.com/AansiSingh/status/2129216287532597520"
     },
     {
       "id": 4,
-      "name": "Student 4",
-      "xHandle": "@student4",
-      "manualScore": 0,
+      "name": "Dhanesh Katre",
+      "xHandle": "@Dhaneshkate5sm",
+      "manualScore": 5,
       "views": 0,
-      "commentUrl": ""
+      "commentUrl": "https://x.com/Dhaneshkate5sm/status/2129226137863913639"
     },
     {
       "id": 5,
-      "name": "Student 5",
-      "xHandle": "@student5",
-      "manualScore": 0,
+      "name": "Khushboo Adhikari",
+      "xHandle": "@khushboo_adhi12",
+      "manualScore": 5,
       "views": 0,
-      "commentUrl": ""
+      "commentUrl": "https://x.com/khushboo_adhi12/status/2129219940058292668"
     },
     {
       "id": 6,
-      "name": "Student 6",
-      "xHandle": "@student6",
-      "manualScore": 0,
+      "name": "Taha Choudhary",
+      "xHandle": "@TahaChoudhary01",
+      "manualScore": 5,
       "views": 0,
-      "commentUrl": ""
+      "commentUrl": "https://x.com/TahaChoudhary01/status/2129218410118848515"
     },
     {
       "id": 7,
-      "name": "Student 7",
-      "xHandle": "@student7",
-      "manualScore": 0,
+      "name": "Mohammad",
+      "xHandle": "@https_mohd",
+      "manualScore": 5,
       "views": 0,
-      "commentUrl": ""
+      "commentUrl": "https://x.com/https_mohd/status/2129213807084069134"
     },
     {
       "id": 8,
-      "name": "Student 8",
-      "xHandle": "@student8",
-      "manualScore": 0,
+      "name": "Debangana Kar",
+      "xHandle": "@DebanganaKar",
+      "manualScore": 5,
       "views": 0,
-      "commentUrl": ""
+      "commentUrl": "https://x.com/DebanganaKar/status/2129223176618160141"
     },
     {
       "id": 9,
       "name": "Student 9",
       "xHandle": "@student9",
-      "manualScore": 0,
+      "manualScore": 5,
       "views": 0,
       "commentUrl": ""
     },
@@ -85,7 +85,7 @@
       "id": 10,
       "name": "Student 10",
       "xHandle": "@student10",
-      "manualScore": 0,
+      "manualScore": 5,
       "views": 0,
       "commentUrl": ""
     },
@@ -93,7 +93,7 @@
       "id": 11,
       "name": "Student 11",
       "xHandle": "@student11",
-      "manualScore": 0,
+      "manualScore": 5,
       "views": 0,
       "commentUrl": ""
     },
@@ -101,7 +101,7 @@
       "id": 12,
       "name": "Student 12",
       "xHandle": "@student12",
-      "manualScore": 0,
+      "manualScore": 5,
       "views": 0,
       "commentUrl": ""
     },
@@ -109,7 +109,7 @@
       "id": 13,
       "name": "Student 13",
       "xHandle": "@student13",
-      "manualScore": 0,
+      "manualScore": 5,
       "views": 0,
       "commentUrl": ""
     },
@@ -117,7 +117,7 @@
       "id": 14,
       "name": "Student 14",
       "xHandle": "@student14",
-      "manualScore": 0,
+      "manualScore": 5,
       "views": 0,
       "commentUrl": ""
     },
@@ -125,7 +125,7 @@
       "id": 15,
       "name": "Student 15",
       "xHandle": "@student15",
-      "manualScore": 0,
+      "manualScore": 5,
       "views": 0,
       "commentUrl": ""
     },
@@ -133,7 +133,7 @@
       "id": 16,
       "name": "Student 16",
       "xHandle": "@student16",
-      "manualScore": 0,
+      "manualScore": 5,
       "views": 0,
       "commentUrl": ""
     },
@@ -141,7 +141,7 @@
       "id": 17,
       "name": "Student 17",
       "xHandle": "@student17",
-      "manualScore": 0,
+      "manualScore": 5,
       "views": 0,
       "commentUrl": ""
     }
