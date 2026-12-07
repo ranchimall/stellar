@@ -176,9 +176,20 @@ h2{font:700 clamp(20px,2.4vw,26px)/1.2 var(--head);letter-spacing:-.02em;margin:
   border-color:color-mix(in srgb,var(--attention) 45%,var(--line));
   box-shadow:0 10px 28px rgba(19,32,43,.06);
 }
+.student-card.is-inactive{
+  opacity:.74;border-style:dashed;
+}
 :root[data-theme="dark"] .student-card:hover{box-shadow:0 10px 28px rgba(0,0,0,.24)}
 
 .sc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sc-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.inactive-pill{
+  display:inline-flex;align-items:center;
+  padding:6px 10px;border-radius:9px;
+  background:color-mix(in srgb,var(--muted) 14%,transparent);
+  border:1px solid color-mix(in srgb,var(--muted) 30%,var(--line));
+  color:var(--muted);font:700 11.5px/1 var(--head);text-transform:uppercase;letter-spacing:.04em;
+}
 .sc-person{display:flex;align-items:center;gap:12px;min-width:0}
 .sc-avatar{
   width:42px;height:42px;border-radius:50%;flex-shrink:0;
@@ -564,13 +575,18 @@ function render() {
     return (Number(s.manualScore) || 0) + (Number(s.views) || 0);
   };
 
-  // Filter
+  const isInactive = s =>
+    String(s.status || '').trim().toLowerCase() === 'inactive' || s.active === false;
+
+  // Filter (keep active students first, inactive students at the bottom)
   const q = searchQuery.trim().toLowerCase();
-  const filtered = students.filter(s =>
-    !q ||
-    String(s.name || '').toLowerCase().includes(q) ||
-    String(s.xHandle || '').toLowerCase().includes(q)
-  );
+  const filtered = students
+    .filter(s =>
+      !q ||
+      String(s.name || '').toLowerCase().includes(q) ||
+      String(s.xHandle || '').toLowerCase().includes(q)
+    )
+    .sort((a, b) => Number(isInactive(a)) - Number(isInactive(b)));
 
   const grid = document.getElementById('students-grid');
   if (!filtered.length) {
@@ -586,6 +602,7 @@ function render() {
   }
 
   grid.innerHTML = filtered.map(s => {
+    const inactive = isInactive(s);
     const manual = Number(s.manualScore) || 0;
     const views = Number(s.views) || 0;
     const attn = calcAttention(s);
@@ -599,6 +616,10 @@ function render() {
     const commentHtml = s.commentUrl
       ? `<a class="comment-link" href="${esc(s.commentUrl)}" target="_blank" rel="noopener">View Post</a>`
       : '';
+    const inactiveHtml = inactive ? `<span class="inactive-pill">Inactive</span>` : '';
+    const actionsHtml = (inactiveHtml || commentHtml)
+      ? `<div class="sc-actions">${inactiveHtml}${commentHtml}</div>`
+      : '';
     const attnPill = (manual > 0 || views > 0)
       ? `<span class="score-badge attn-final">Attention Score: ${formatNum(attn)}</span>`
       : '';
@@ -610,7 +631,7 @@ function render() {
       : `<p class="sc-intro-empty">No introduction shared yet.</p>`;
 
     return `
-      <article class="student-card">
+      <article class="student-card${inactive ? ' is-inactive' : ''}">
         <div class="sc-head">
           <div class="sc-person">
             <div class="sc-avatar">${esc(getInitials(s.name))}</div>
@@ -619,7 +640,7 @@ function render() {
               ${handleHtml}
             </div>
           </div>
-          ${commentHtml}
+          ${actionsHtml}
         </div>
         <div class="sc-scores">
           <span class="score-badge manual">RanchiMall Points: ${formatNum(manual)}</span>

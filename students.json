@@ -31,6 +31,7 @@
       "id": 3,
       "name": "Aansi Singh",
       "xHandle": "@AansiSingh",
+      "status": "inactive",
       "manualScore": 70,
       "views": 41,
       "commentUrl": "https://x.com/AansiSingh/status/2129216287532597520",
@@ -113,6 +114,7 @@
       "name": "Vedanti Londhe",
       "xHandle": "",
       "manualScore": 5,
+      "status": "inactive", 
       "views": 0,
       "commentUrl": "",
       "intro": "I'm Vedanti Londhe, a first-year B.Tech cse student  at Stellar Institute of Technology.\n\nI'm someone who believes that curiosity is the starting point of every great innovation. I love exploring new ideas, understanding how technology works, and discovering possibilities beyond what we already know.\n\nBeing a part of RanchiMall gives me an exciting opportunity to explore emerging technologies like Blockchain, Artificial Intelligence, and Smart Contracts.\n\nI'm here not just to gain knowledge, but to challenge myself, think creatively, build practical skills, and transform what I learn into something meaningful.\n\nI believe the future belongs to those who are willing to explore, adapt, and create.\n\nExcited to be part of this journey! Thank you!"
@@ -122,6 +124,7 @@
       "name": "Sayyed Mohd Faizan",
       "xHandle": "",
       "manualScore": 5,
+      "status": "inactive",
       "views": 0,
       "commentUrl": "",
       "intro": "I'm Sayyed Mohd Faizan, a first-year B.tech  student passionate about exploring the future of technology.\n\nI'm particularly excited about Blockchain and Artificial Intelligence (AI) because I believe these technologies have the potential to transform the way we live, work, and interact with the digital world.\n\nBlockchain inspires me with its vision of decentralization, transparency, and security, while AI fascinates me with its ability to make technology smarter and more innovative.\n\nI'm at the beginning of my journey, eager to learn, experiment, build projects, and connect with people who share similar interests.\n\nMy goal is not just to follow the future of technology but to become someone who contributes to building it. \n\nExcited to learn, innovate, and grow in the world of Blockchain and AI."
@@ -140,6 +143,7 @@
       "name": "Sahil Pinjari",
       "xHandle": "",
       "manualScore": 5,
+      "status": "inactive",
       "views": 0,
       "commentUrl": "",
       "intro": ""
