@@ -617,6 +617,32 @@ function isRealHandle(handle) {
   return Boolean(clean && !/^student\d+$/i.test(clean));
 }
 
+function parseTaskEntry(raw, fallbackScore, fallbackUrl) {
+  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+    const score = Number(raw.score) || 0;
+    const counts = raw.counts && typeof raw.counts === 'object' && !Array.isArray(raw.counts)
+      ? Object.entries(raw.counts).map(([task, count]) => ({
+          task: String(task),
+          count: Number(count) || 0
+        }))
+      : [];
+    const links = Array.isArray(raw.links)
+      ? raw.links
+          .map(l => typeof l === 'string'
+            ? { title: 'View Submission', url: l }
+            : { title: l?.title || 'View Submission', url: l?.url || '' })
+          .filter(l => String(l.url || '').trim())
+      : [];
+    const displayCount = counts.length > 0
+      ? counts.reduce((sum, c) => sum + c.count, 0)
+      : links.length;
+    return { score, counts, links, displayCount };
+  }
+  const score = Number(raw ?? fallbackScore) || 0;
+  const links = fallbackUrl ? [{ title: 'X Post', url: fallbackUrl }] : [];
+  return { score, counts: [], links, displayCount: links.length };
+}
+
 function render() {
   const allStudents = Array.isArray(appData.students) ? appData.students : [];
   const students = allStudents.filter(isStudentPopulated);
@@ -636,23 +662,6 @@ function render() {
     { key: 'techDiscussions', label: 'Tech Discussions' },
     { key: 'technicalDocuments', label: 'Technical Documents' }
   ];
-
-  function parseTaskEntry(raw, fallbackScore, fallbackUrl) {
-    if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
-      const score = Number(raw.score) || 0;
-      const links = Array.isArray(raw.links)
-        ? raw.links
-            .map(l => typeof l === 'string'
-              ? { title: 'View Link', url: l }
-              : { title: l?.title || 'View Link', url: l?.url || '' })
-            .filter(l => String(l.url || '').trim())
-        : [];
-      return { score, links };
-    }
-    const score = Number(raw ?? fallbackScore) || 0;
-    const links = fallbackUrl ? [{ title: 'X Post', url: fallbackUrl }] : [];
-    return { score, links };
-  }
 
   const getTasks = s => {
     const t = s.tasks || {};
@@ -687,7 +696,7 @@ function render() {
   }
 
   function taskPill(studentId, key, label, entry) {
-    const count = entry.links.length;
+    const count = entry.displayCount;
     const cls = count > 0 ? 'task-tile has-pts' : 'task-tile';
     return `
       <button type="button" class="${cls}" data-task-student="${esc(studentId)}" data-task-key="${esc(key)}">
@@ -755,36 +764,43 @@ function openTaskModal(studentId, taskKey) {
   const label = labels[taskKey] || taskKey;
 
   const raw = (s.tasks || {})[taskKey];
-  let score = 0;
-  let links = [];
-  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
-    score = Number(raw.score) || 0;
-    links = Array.isArray(raw.links)
-      ? raw.links
-          .map(l => typeof l === 'string'
-            ? { title: 'View Submission', url: l }
-            : { title: l?.title || 'View Submission', url: l?.url || '' })
-          .filter(l => String(l.url || '').trim())
-      : [];
-  } else {
-    score = Number(raw ?? (taskKey === 'xPosts' ? s.manualScore : 0)) || 0;
-    if (taskKey === 'xPosts' && s.commentUrl) {
-      links = [{ title: 'X Post', url: s.commentUrl }];
-    }
-  }
+  const entry = parseTaskEntry(
+    raw,
+    taskKey === 'xPosts' ? s.manualScore : 0,
+    taskKey === 'xPosts' ? s.commentUrl : ''
+  );
 
   document.getElementById('modal-task-title').textContent = `${s.name || 'Student'} — ${label}`;
+  const isCounter = entry.counts.length > 0;
+  const totalCount = entry.displayCount;
+  const unitLabel = isCounter
+    ? (totalCount === 1 ? 'Message' : 'Messages')
+    : (totalCount === 1 ? 'Contribution' : 'Contributions');
+
   document.getElementById('modal-task-meta').innerHTML = `
-    <span class="score-badge ${links.length > 0 ? 'manual' : 'task-zero'}">${links.length} ${links.length === 1 ? 'Contribution' : 'Contributions'}</span>
+    <span class="score-badge ${totalCount > 0 ? 'manual' : 'task-zero'}">${formatNum(totalCount)} ${unitLabel}</span>
   `;
 
   const body = document.getElementById('modal-task-body');
-  if (!links.length) {
+  if (isCounter) {
+    body.innerHTML = `
+      <div class="task-links-list">
+        ${entry.counts.map(item => `
+          <div class="task-link-item">
+            <div class="task-link-info">
+              <div class="task-link-title">${esc(item.task)}</div>
+            </div>
+            <span class="task-link-badge">${formatNum(item.count)}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (!entry.links.length) {
     body.innerHTML = `<p class="task-empty">No links or documents added yet for <strong>${esc(label)}</strong>.</p>`;
   } else {
     body.innerHTML = `
       <div class="task-links-list">
-        ${links.map((item, i) => {
+        ${entry.links.map((item, i) => {
           const isPdf = /\.pdf(\?|#|$)/i.test(item.url) || taskKey === 'technicalDocuments';
           return `
             <a class="task-link-item" href="${esc(item.url)}" target="_blank" rel="noopener">
