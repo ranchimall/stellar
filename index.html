@@ -198,7 +198,47 @@ h2{font:700 clamp(20px,2.4vw,26px)/1.2 var(--head);letter-spacing:-.02em;margin:
 }
 .x-handle:hover{text-decoration:underline}
 
-.sc-scores{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sc-scores-wrap{display:flex;flex-direction:column;gap:8px}
+.sc-scores-label{
+  font:700 10.5px/1 var(--head);text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);
+}
+.sc-scores{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+}
+.task-tile{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+  padding:9px 11px;border-radius:12px;text-align:left;cursor:pointer;
+  border:1px solid var(--line);background:var(--surface);
+  transition:transform .1s,border-color .15s,background-color .15s;
+}
+.task-tile.has-pts{
+  background:color-mix(in srgb,var(--attention) 12%,var(--surface));
+  border-color:color-mix(in srgb,var(--attention) 28%,var(--line));
+}
+.task-tile:hover{border-color:var(--attention)}
+.task-tile:active{transform:scale(.98)}
+.task-tile-name{
+  font:600 11.5px/1.25 var(--body);color:var(--muted);
+}
+.task-tile-val{
+  font:700 18px/1.15 var(--head);color:var(--muted);margin-top:4px;
+}
+.task-tile.has-pts .task-tile-val{color:var(--attention)}
+.task-tile-unit{font:600 12px/1 var(--body);color:var(--muted);margin-left:2px}
+.attn-box{
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:6px 11px;border-radius:12px;flex-shrink:0;
+  background:color-mix(in srgb,var(--cashflow) 14%,transparent);
+  border:1px solid color-mix(in srgb,var(--cashflow) 28%,transparent);
+}
+.attn-box-label{
+  font:700 9px/1 var(--head);text-transform:uppercase;letter-spacing:.04em;
+  color:var(--cashflow);white-space:nowrap;
+}
+.attn-box-val{
+  font:700 19px/1.15 var(--head);color:var(--ink);margin-top:2px;
+}
 .score-badge{
   display:inline-flex;align-items:center;gap:5px;
   padding:6px 11px;border-radius:10px;font:700 12.5px/1 var(--head);
@@ -377,10 +417,15 @@ footer strong{color:var(--ink)}
 
   .students-grid{grid-template-columns:minmax(0,1fr);gap:12px}
   .student-card{padding:13px;border-radius:16px;gap:11px;width:100%;overflow:hidden}
-  .sc-head{flex-wrap:wrap;align-items:flex-start;gap:8px}
-  .sc-person{flex:1 1 190px;min-width:0}
+  .sc-head{flex-wrap:nowrap;align-items:center;gap:10px}
+  .sc-person{flex:1 1 auto;min-width:0}
   .student-name{white-space:normal;word-break:break-word}
-  .sc-scores{gap:6px}
+  .attn-box{padding:5px 8px;border-radius:10px}
+  .attn-box-label{font-size:8px}
+  .attn-box-val{font-size:17px}
+  .sc-scores{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .task-tile{padding:8px 10px}
+  .task-tile-val{font-size:16px}
   .score-badge{font-size:11.5px;padding:5px 9px;border-radius:8px}
   .sc-intro-box{padding:10px 12px}
   .sc-intro-text{font-size:13.5px}
@@ -413,8 +458,7 @@ footer strong{color:var(--ink)}
 
     <nav class="header-nav" aria-label="Page navigation">
       <a class="header-btn" href="#overview">Overview</a>
-      <a class="header-btn" href="#scoreboard">Scoreboard</a>
-      <a class="header-btn" href="#formula">Attention Formula</a>
+      <a class="header-btn" href="#scoreboard">Contributions</a>
       <button class="header-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
     </nav>
   </div>
@@ -446,21 +490,16 @@ footer strong{color:var(--ink)}
         <div class="kpi-value cash" id="kpi-mcap">$407k USD</div>
         <div class="kpi-sub">Solana · Pump.fun</div>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Total Attention Score</div>
-        <div class="kpi-value attn" id="kpi-manual">0</div>
-        <div class="kpi-sub">Sum of all 5 task categories</div>
-      </div>
     </div>
   </section>
 
   <!-- Scoreboard -->
   <section class="card" id="scoreboard">
-    <span class="badge purple">Task-Based Attention Tracking</span>
-    <h2>Student Scoreboard</h2>
+    <span class="badge purple">Student Work &amp; Contributions</span>
+    <h2>Student Contributions</h2>
     <p class="lead">
       Students began by commenting on RanchiMall’s <a href="https://x.com/ranchimallFLO/status/2129201785630072936" target="_blank" rel="noopener" style="color:var(--attention);font-weight:600;text-decoration:underline;text-underline-offset:3px;">X post</a>.
-      Each student is scored manually across <strong>5 task categories</strong> — <strong>X Posts</strong>, <strong>Images</strong>, <strong>Videos</strong>, <strong>Tech Discussions</strong>, and <strong>Technical Documents</strong> — which sum to their <strong>Attention Score</strong>.
+      Explore each student’s contributions across <strong>X Text Posts</strong>, <strong>Images</strong>, <strong>Videos</strong>, <strong>Tech Discussions</strong>, and <strong>Technical Documents</strong>.
     </p>
 
     <div class="toolbar">
@@ -472,8 +511,8 @@ footer strong{color:var(--ink)}
     </div>
   </section>
 
-  <!-- Attention Score Reference -->
-  <section class="card" id="formula">
+  <!-- Attention Score Reference (hidden while scores are hidden) -->
+  <section class="card" id="formula" hidden>
     <span class="badge">Reference · Self-Funding Attention Model</span>
     <h2>Attention Score Framework</h2>
     <p class="lead">
@@ -591,7 +630,7 @@ function render() {
     : `$${formatNum(mcap)} USD`;
 
   const TASK_META = [
-    { key: 'xPosts', label: 'X Posts' },
+    { key: 'xPosts', label: 'X Text Posts' },
     { key: 'images', label: 'Images' },
     { key: 'videos', label: 'Videos' },
     { key: 'techDiscussions', label: 'Tech Discussions' },
@@ -626,14 +665,6 @@ function render() {
     };
   };
 
-  const calcAttention = s => {
-    const t = getTasks(s);
-    return t.xPosts.score + t.images.score + t.videos.score + t.techDiscussions.score + t.technicalDocuments.score;
-  };
-
-  const totalAttention = students.reduce((sum, s) => sum + calcAttention(s), 0);
-  document.getElementById('kpi-manual').textContent = formatNum(totalAttention);
-
   // Filter
   const q = searchQuery.trim().toLowerCase();
   const filtered = students.filter(s =>
@@ -656,13 +687,18 @@ function render() {
   }
 
   function taskPill(studentId, key, label, entry) {
-    const cls = entry.score > 0 ? 'score-badge manual' : 'score-badge task-zero';
-    return `<button type="button" class="${cls}" data-task-student="${esc(studentId)}" data-task-key="${esc(key)}">${esc(label)}: ${formatNum(entry.score)}</button>`;
+    const count = entry.links.length;
+    const cls = count > 0 ? 'task-tile has-pts' : 'task-tile';
+    return `
+      <button type="button" class="${cls}" data-task-student="${esc(studentId)}" data-task-key="${esc(key)}">
+        <span class="task-tile-name">${esc(label)}</span>
+        <span class="task-tile-val">${formatNum(count)}</span>
+      </button>
+    `;
   }
 
   grid.innerHTML = filtered.map(s => {
     const t = getTasks(s);
-    const attn = calcAttention(s);
     const hasHandle = isRealHandle(s.xHandle);
     const handle = hasHandle
       ? (String(s.xHandle).trim().startsWith('@') ? String(s.xHandle).trim() : `@${String(s.xHandle).trim()}`)
@@ -670,8 +706,6 @@ function render() {
     const handleHtml = hasHandle
       ? `<a class="x-handle" href="${esc(handleToUrl(handle))}" target="_blank" rel="noopener">${esc(handle)}</a>`
       : `<span class="pending-pill">X Pending</span>`;
-
-    const attnBadge = `<span class="score-badge attn-final">Attention Score: ${formatNum(attn)}</span>`;
 
     const introText = String(s.intro || '').trim();
     const isLongIntro = introText.length > 190 || (introText.match(/\n/g) || []).length >= 3;
@@ -689,10 +723,12 @@ function render() {
               ${handleHtml}
             </div>
           </div>
-          ${attnBadge}
         </div>
-        <div class="sc-scores">
-          ${TASK_META.map(m => taskPill(s.id, m.key, m.label, t[m.key])).join('')}
+        <div class="sc-scores-wrap">
+          <div class="sc-scores-label">Contributions</div>
+          <div class="sc-scores">
+            ${TASK_META.map(m => taskPill(s.id, m.key, m.label, t[m.key])).join('')}
+          </div>
         </div>
         <div class="sc-intro-box">
           <div class="sc-intro-label">WhatsApp Intro</div>
@@ -710,7 +746,7 @@ function openTaskModal(studentId, taskKey) {
   if (!s) return;
 
   const labels = {
-    xPosts: 'X Posts',
+    xPosts: 'X Text Posts',
     images: 'Images',
     videos: 'Videos',
     techDiscussions: 'Tech Discussions',
@@ -739,8 +775,7 @@ function openTaskModal(studentId, taskKey) {
 
   document.getElementById('modal-task-title').textContent = `${s.name || 'Student'} — ${label}`;
   document.getElementById('modal-task-meta').innerHTML = `
-    <span class="score-badge ${score > 0 ? 'manual' : 'task-zero'}">Category Score: ${formatNum(score)}</span>
-    <span class="score-badge attn-final">${links.length} ${links.length === 1 ? 'Item' : 'Items'}</span>
+    <span class="score-badge ${links.length > 0 ? 'manual' : 'task-zero'}">${links.length} ${links.length === 1 ? 'Contribution' : 'Contributions'}</span>
   `;
 
   const body = document.getElementById('modal-task-body');

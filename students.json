@@ -85,7 +85,7 @@
           ]
         },
         "images": {
-          "score": 0,
+          "score": 50,
           "links": [
             {
               "title": "Introduction",
@@ -98,7 +98,7 @@
           ]
         },
         "videos": {
-          "score": 0,
+          "score": 55,
           "links": [
             {
               "title": "Attention Consumption Model",
@@ -115,7 +115,7 @@
           "links": []
         },
         "technicalDocuments": {
-          "score": 0,
+          "score": 40,
           "links": [
             {
               "title": "Technical Task 1",
