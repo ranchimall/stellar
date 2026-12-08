@@ -1,2 +1,2 @@
 # stellar
-A collaboration with the students of Stellar Institute of Technology on the long-term value growth on Navier Stokes token ecosystem
+A collaboration with the students of Stellar Institute of Technology on the long-term value growth of Navier Stokes token ecosystem
