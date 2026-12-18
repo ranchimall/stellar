@@ -206,6 +206,39 @@ h2{font:700 clamp(20px,2.4vw,26px)/1.2 var(--head);letter-spacing:-.02em;margin:
   margin-right:5px;color:var(--attention);font:700 10px/1 var(--head);
   text-transform:uppercase;letter-spacing:.04em;
 }
+.sc-profile-panel,.sc-section-panel{
+  padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--surface);
+}
+.sc-attention{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 7px}
+.sc-attention-label,.sc-section-title{font:700 10px/1.2 var(--head);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sc-attention-value{font:700 17px/1.2 var(--head);color:var(--ink);white-space:nowrap}
+.sc-progress{height:8px;border-radius:999px;background:var(--bg);overflow:hidden;margin-bottom:13px}
+.sc-progress-fill{height:100%;border-radius:inherit;background:var(--attention)}
+.sc-section-title{font-size:11px;margin:0 0 8px}
+.sc-tag-list{display:flex;flex-wrap:wrap;gap:6px}
+.sc-tag{
+  display:inline-flex;align-items:center;max-width:100%;padding:5px 9px;border-radius:999px;
+  background:color-mix(in srgb,var(--attention) 12%,var(--surface));color:var(--attention);
+  font:600 11px/1.2 var(--body);overflow-wrap:anywhere;
+}
+.sc-achievements .sc-tag:nth-child(3n+2){background:color-mix(in srgb,var(--consumption) 12%,var(--surface));color:var(--consumption)}
+.sc-achievements .sc-tag:nth-child(3n){background:color-mix(in srgb,var(--cashflow) 12%,var(--surface));color:var(--cashflow)}
+.sc-task{
+  padding:12px 13px;border-radius:14px;background:var(--surface);border:1px solid var(--line);
+}
+.sc-task-title{font:700 15px/1.3 var(--head);margin:5px 0;color:var(--ink)}
+.sc-task-description{margin:0;color:var(--muted);font:400 12.5px/1.45 var(--body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sc-task-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;color:var(--muted);font:600 11px/1.2 var(--body)}
+.sc-task-xp{color:var(--attention);font:700 14px/1 var(--head);white-space:nowrap}
+.sc-contributions{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.sc-contributions summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;padding:11px 13px;min-height:58px}
+.sc-contributions summary::-webkit-details-marker{display:none}
+.sc-contributions summary::after{content:'⌄';color:var(--attention);font-size:20px;line-height:1;transition:transform .15s}
+.sc-contributions[open] summary::after{transform:rotate(180deg)}
+.sc-contrib-hint{display:block;margin-top:3px;color:var(--muted);font:400 11px/1.25 var(--body)}
+.sc-contributions .sc-scores{padding:0 12px 12px}
+.sc-contributions .task-tile{min-height:62px}
+.sc-intro-box{min-width:0}
 
 .sc-scores-wrap{display:flex;flex-direction:column;gap:8px}
 .sc-scores-label{
@@ -425,7 +458,7 @@ footer strong{color:var(--ink)}
   .search-input{flex:0 0 auto;max-width:100%;width:100%;font-size:16px;height:42px}
 
   .students-grid{grid-template-columns:minmax(0,1fr);gap:12px}
-  .student-card{padding:13px;border-radius:16px;gap:11px;width:100%;overflow:hidden}
+  .student-card{padding:13px;border-radius:16px;gap:9px;width:100%;overflow:hidden}
   .sc-head{flex-wrap:nowrap;align-items:center;gap:10px}
   .sc-person{flex:1 1 auto;min-width:0}
   .student-name{white-space:normal;word-break:break-word}
@@ -433,6 +466,13 @@ footer strong{color:var(--ink)}
   .attn-box-label{font-size:8px}
   .attn-box-val{font-size:17px}
   .sc-scores{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .sc-profile-panel,.sc-section-panel{padding:11px}
+  .sc-attention-label{font-size:9px}
+  .sc-attention-value{font-size:16px}
+  .sc-tag{font-size:10.5px;padding:5px 8px}
+  .sc-task{padding:10px 11px}
+  .sc-task-description{-webkit-line-clamp:2}
+  .sc-contributions .sc-scores{padding:0 10px 10px}
   .task-tile{padding:8px 10px}
   .task-tile-val{font-size:16px}
   .score-badge{font-size:11.5px;padding:5px 9px;border-radius:8px}
@@ -525,23 +565,19 @@ footer strong{color:var(--ink)}
     <span class="badge">Reference · Self-Funding Attention Model</span>
     <h2>Attention Score Framework</h2>
     <p class="lead">
-      Currently, each student’s <strong>Attention Score</strong> is the sum of their manual scores across all 5 task categories:
-      <strong>X Posts</strong>, <strong>Images</strong>, <strong>Videos</strong>, <strong>Tech Discussions</strong>, and <strong>Technical Documents</strong>.
-      Eventually, once enough content and views are generated per student, the scoring will transition to RanchiMall’s
-      <a href="https://ranchimall.github.io/selffunding/" target="_blank" rel="noopener" style="color:var(--attention);font-weight:600;">Self-Funding Systems</a>
-      Attention Score formula: <code>((High × 3) + (Mid × 1) + (Low × 0.1)) / Total Impressions</code>.
+      Each student’s <strong>Attention Score</strong> is calculated from the number of contributions in each of the five categories, using the per-category point values in students.json. The score is capped at 1,000.
     </p>
 
-    <div class="sim-formula">Attention Score = X Posts + Images + Videos + Tech Discussions + Technical Documents</div>
+    <div class="sim-formula">Attention Score = min(1,000, Σ(category contribution count × category points))</div>
 
     <div class="two-col">
       <div class="factor-box">
         <h3 style="color:var(--attention);">1. Five Task Categories</h3>
-        <p>RanchiMall manually scores each student on <strong>X Posts</strong>, <strong>Images</strong>, <strong>Videos</strong>, <strong>Tech Discussions</strong>, and <strong>Technical Documents</strong>.</p>
+        <p>Category point values are configured in students.json. Each category count comes from its listed submissions or task counters.</p>
       </div>
       <div class="factor-box">
-        <h3 style="color:var(--consumption);">2. Future Self-Funding Transition</h3>
-        <p>Once enough content and impressions accumulate per student, the full weighted <strong>Self-Funding Attention Score</strong> formula will be activated.</p>
+        <h3 style="color:var(--consumption);">2. Assigned Task XP</h3>
+        <p>The score shown on each card is capped at <strong>1,000</strong>. Assigned task XP is displayed separately and does not change this contribution score.</p>
       </div>
     </div>
   </section>
@@ -592,7 +628,13 @@ const TASK_DATES = {
 
 // Fallback data if opened via file:// where fetch('students.json') is blocked by browser CORS
 const FALLBACK_DATA = {
-  meta: { marketCapUsd: 407000, lastUpdated: '2026-12-06' },
+  meta: {
+    marketCapUsd: 407000,
+    lastUpdated: '2026-12-06',
+    attentionScorePoints: { xPosts: 10, images: 10, videos: 10, techDiscussions: 10, technicalDocuments: 10 },
+    interestOptions: ['Coding', 'Social Media', 'Video Making'],
+    achievementOptions: ['7 Day Streak', 'Code Master', 'Builder', 'Entrepreneur', 'AI', 'Visual Creator']
+  },
   students: Array.from({ length: 17 }, (_, i) => ({
     id: i + 1,
     name: `Student ${i + 1}`,
@@ -678,6 +720,7 @@ function render() {
     { key: 'techDiscussions', label: 'Tech Discussions' },
     { key: 'technicalDocuments', label: 'Technical Documents' }
   ];
+  const scorePoints = meta.attentionScorePoints || {};
 
   const getTasks = s => {
     const t = s.tasks || {};
@@ -724,6 +767,11 @@ function render() {
 
   grid.innerHTML = filtered.map(s => {
     const t = getTasks(s);
+    const contributionCount = TASK_META.reduce((sum, item) => sum + Math.max(0, t[item.key].displayCount), 0);
+    const earnedScore = Math.min(1000, TASK_META.reduce((sum, item) => {
+      const points = Math.max(0, Number(scorePoints[item.key] ?? 10) || 0);
+      return sum + Math.max(0, t[item.key].displayCount) * points;
+    }, 0));
     const hasHandle = isRealHandle(s.xHandle);
     const handle = hasHandle
       ? (String(s.xHandle).trim().startsWith('@') ? String(s.xHandle).trim() : `@${String(s.xHandle).trim()}`)
@@ -736,6 +784,19 @@ function render() {
       ? `<span class="flo-address"><span class="flo-label">FLO</span>${esc(floAddress)}</span>`
       : '';
 
+    const interests = Array.isArray(s.interests) ? s.interests.map(tag => String(tag || '').trim()).filter(Boolean) : [];
+    const achievements = Array.isArray(s.achievements) ? s.achievements.map(tag => String(tag || '').trim()).filter(Boolean) : [];
+    const tagsHtml = tags => tags.map(tag => `<span class="sc-tag">${esc(tag)}</span>`).join('');
+    const task = s.assignedTask && typeof s.assignedTask === 'object' ? s.assignedTask : {};
+    const assignedTaskHtml = String(task.title || task.description || '').trim()
+      ? `<section class="sc-task" aria-label="Today's assigned task">
+          <div class="sc-section-title">Today's Assigned Task</div>
+          ${task.title ? `<h3 class="sc-task-title">${esc(task.title)}</h3>` : ''}
+          ${task.description ? `<p class="sc-task-description">${esc(task.description)}</p>` : ''}
+          ${(task.duration || task.xpReward !== undefined) ? `<div class="sc-task-meta"><span>${esc(task.duration || '')}</span><span class="sc-task-xp">${task.xpReward !== undefined ? `+${formatNum(task.xpReward)} XP` : ''}</span></div>` : ''}
+        </section>`
+      : '';
+
     const introText = String(s.intro || '').trim();
     const isLongIntro = introText.length > 190 || (introText.match(/\n/g) || []).length >= 3;
     const introHtml = introText
@@ -744,22 +805,31 @@ function render() {
 
     return `
       <article class="student-card">
-        <div class="sc-head">
-          <div class="sc-person">
-            <div class="sc-avatar">${esc(getInitials(s.name))}</div>
-            <div class="sc-identity">
-              <span class="student-name">${esc(s.name)}</span>
-              ${handleHtml}
-              ${floAddressHtml}
+        <div class="sc-profile-panel">
+          <div class="sc-head">
+            <div class="sc-person">
+              <div class="sc-avatar">${esc(getInitials(s.name))}</div>
+              <div class="sc-identity">
+                <span class="student-name">${esc(s.name)}</span>
+                ${handleHtml}
+                ${floAddressHtml}
+              </div>
             </div>
           </div>
-        </div>
-        <div class="sc-scores-wrap">
-          <div class="sc-scores-label">Contributions</div>
-          <div class="sc-scores">
-            ${TASK_META.map(m => taskPill(s.id, m.key, m.label, t[m.key])).join('')}
+          <div class="sc-attention" style="margin-top:13px">
+            <span class="sc-attention-label">Attention Score</span>
+            <span class="sc-attention-value">${formatNum(earnedScore)} / 1,000</span>
           </div>
+          <div class="sc-progress" role="progressbar" aria-label="Attention Score" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="${earnedScore}"><div class="sc-progress-fill" style="width:${earnedScore / 10}%"></div></div>
+          <div class="sc-section-title">Interests</div>
+          <div class="sc-tag-list">${tagsHtml(interests)}</div>
         </div>
+        ${achievements.length ? `<section class="sc-section-panel sc-achievements"><h3 class="sc-section-title">Achievements</h3><div class="sc-tag-list">${tagsHtml(achievements)}</div></section>` : ''}
+        ${assignedTaskHtml}
+        <details class="sc-contributions">
+          <summary><span><strong>Contributions</strong><span class="sc-contrib-hint">${formatNum(contributionCount)} across 5 categories · tap to view details</span></span></summary>
+          <div class="sc-scores">${TASK_META.map(m => taskPill(s.id, m.key, m.label, t[m.key])).join('')}</div>
+        </details>
         <div class="sc-intro-box">
           <div class="sc-intro-label">WhatsApp Intro</div>
           ${introHtml}
