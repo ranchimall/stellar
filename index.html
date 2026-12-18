@@ -197,6 +197,15 @@ h2{font:700 clamp(20px,2.4vw,26px)/1.2 var(--head);letter-spacing:-.02em;margin:
   color:var(--attention);text-decoration:none;font:600 13px/1 var(--body);
 }
 .x-handle:hover{text-decoration:underline}
+.flo-address{
+  display:block;margin-top:4px;color:var(--muted);
+  font:500 11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+.flo-label{
+  margin-right:5px;color:var(--attention);font:700 10px/1 var(--head);
+  text-transform:uppercase;letter-spacing:.04em;
+}
 
 .sc-scores-wrap{display:flex;flex-direction:column;gap:8px}
 .sc-scores-label{
@@ -722,6 +731,10 @@ function render() {
     const handleHtml = hasHandle
       ? `<a class="x-handle" href="${esc(handleToUrl(handle))}" target="_blank" rel="noopener">${esc(handle)}</a>`
       : `<span class="pending-pill">X Pending</span>`;
+    const floAddress = String(s.floAddress || '').trim();
+    const floAddressHtml = floAddress
+      ? `<span class="flo-address"><span class="flo-label">FLO</span>${esc(floAddress)}</span>`
+      : '';
 
     const introText = String(s.intro || '').trim();
     const isLongIntro = introText.length > 190 || (introText.match(/\n/g) || []).length >= 3;
@@ -737,6 +750,7 @@ function render() {
             <div class="sc-identity">
               <span class="student-name">${esc(s.name)}</span>
               ${handleHtml}
+              ${floAddressHtml}
             </div>
           </div>
         </div>
