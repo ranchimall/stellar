@@ -233,12 +233,50 @@ h2{font:700 clamp(20px,2.4vw,26px)/1.2 var(--head);letter-spacing:-.02em;margin:
 .sc-contributions{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
 .sc-contributions summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;padding:11px 13px;min-height:58px}
 .sc-contributions summary::-webkit-details-marker{display:none}
-.sc-contributions summary::after{content:'⌄';color:var(--attention);font-size:20px;line-height:1;transition:transform .15s}
-.sc-contributions[open] summary::after{transform:rotate(180deg)}
+.sc-contributions summary::after{
+  content:'';width:8px;height:8px;flex:0 0 8px;
+  border-right:2px solid var(--attention);border-bottom:2px solid var(--attention);
+  transform:translateY(-2px) rotate(45deg);transition:transform .15s ease;
+}
+.sc-contributions[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .sc-contrib-hint{display:block;margin-top:3px;color:var(--muted);font:400 11px/1.25 var(--body)}
 .sc-contributions .sc-scores{padding:0 12px 12px}
 .sc-contributions .task-tile{min-height:62px}
 .sc-intro-box{min-width:0}
+
+/* Attention to Self-Funding milestone journey */
+.milestone-section-title{margin:0 0 7px}
+.milestone-lead{margin:0 0 18px}
+.milestone-rail-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:5px}
+.milestone-groups{display:grid;grid-template-columns:3fr 4fr 7fr 4fr;gap:6px;min-width:940px}
+.milestone-phase{min-width:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--attention) 9%,var(--surface))}
+.milestone-phase:nth-child(2){background:color-mix(in srgb,var(--consumption) 8%,var(--surface))}
+.milestone-phase:nth-child(3){background:color-mix(in srgb,var(--denom) 7%,var(--surface))}
+.milestone-phase:nth-child(4){background:color-mix(in srgb,var(--cashflow) 9%,var(--surface))}
+.milestone-phase-label{margin:0 0 10px;font:700 9px/1.2 var(--head);letter-spacing:.045em;text-transform:uppercase;color:var(--attention);white-space:nowrap}
+.milestone-phase:nth-child(2) .milestone-phase-label{color:var(--consumption)}
+.milestone-phase:nth-child(3) .milestone-phase-label{color:var(--denom)}
+.milestone-phase:nth-child(4) .milestone-phase-label{color:var(--cashflow)}
+.milestone-phase-steps{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.milestone-step{
+  width:29px;height:29px;flex:0 0 29px;display:inline-flex;align-items:center;justify-content:center;
+  border:2px solid var(--attention);border-radius:50%;background:var(--surface);color:var(--ink);
+  font:700 10px/1 var(--head);cursor:pointer;transition:background-color .15s,color .15s,box-shadow .15s,transform .15s;
+}
+.milestone-phase:nth-child(2) .milestone-step{border-color:var(--consumption)}
+.milestone-phase:nth-child(3) .milestone-step{border-color:var(--denom)}
+.milestone-phase:nth-child(4) .milestone-step{border-color:var(--cashflow)}
+.milestone-step:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(19,32,43,.14)}
+.milestone-step[aria-pressed="true"]{background:var(--attention);color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--attention) 18%,transparent)}
+.milestone-phase:nth-child(2) .milestone-step[aria-pressed="true"]{background:var(--consumption)}
+.milestone-phase:nth-child(3) .milestone-step[aria-pressed="true"]{background:var(--denom)}
+.milestone-phase:nth-child(4) .milestone-step[aria-pressed="true"]{background:var(--cashflow)}
+.milestone-phase-range{margin:8px 0 0;color:var(--muted);font:400 9px/1 var(--body)}
+.milestone-detail{margin-top:12px;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);min-height:75px}
+.milestone-detail-heading{display:flex;align-items:flex-start;gap:10px;margin:0;color:var(--ink);font:700 15px/1.45 var(--head)}
+.milestone-detail-number{display:inline-flex;align-items:center;justify-content:center;min-width:78px;padding:5px 8px;border-radius:999px;background:color-mix(in srgb,var(--attention) 11%,var(--surface));color:var(--attention);font:700 9px/1 var(--head);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.milestone-detail-copy{margin:9px 0 0;color:var(--muted);font:400 13px/1.5 var(--body)}
+.milestone-step:focus-visible{outline:3px solid color-mix(in srgb,var(--attention) 38%,transparent);outline-offset:3px}
 
 .sc-scores-wrap{display:flex;flex-direction:column;gap:8px}
 .sc-scores-label{
@@ -473,6 +511,12 @@ footer strong{color:var(--ink)}
   .sc-task{padding:10px 11px}
   .sc-task-description{-webkit-line-clamp:2}
   .sc-contributions .sc-scores{padding:0 10px 10px}
+  .milestone-groups{min-width:940px}
+  .milestone-phase{padding:9px 10px}
+  .milestone-step{width:28px;height:28px;flex-basis:28px}
+  .milestone-detail{padding:11px 12px}
+  .milestone-detail-heading{font-size:14px}
+  .milestone-detail-copy{font-size:12.5px}
   .task-tile{padding:8px 10px}
   .task-tile-val{font-size:16px}
   .score-badge{font-size:11.5px;padding:5px 9px;border-radius:8px}
@@ -507,6 +551,7 @@ footer strong{color:var(--ink)}
 
     <nav class="header-nav" aria-label="Page navigation">
       <a class="header-btn" href="#overview">Overview</a>
+      <a class="header-btn" href="#milestones">Milestones</a>
       <a class="header-btn" href="#scoreboard">Contributions</a>
       <button class="header-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
     </nav>
@@ -540,6 +585,16 @@ footer strong{color:var(--ink)}
         <div class="kpi-sub">Solana · Pump.fun</div>
       </div>
     </div>
+  </section>
+
+  <!-- Journey Milestones -->
+  <section class="card" id="milestones" aria-labelledby="milestone-heading">
+    <h2 class="milestone-section-title" id="milestone-heading">Attention to Self-Funding Milestones</h2>
+    <p class="lead milestone-lead">How we move from attention attempts to blockchain value and self-funding through RanchiMall Messenger.</p>
+    <div class="milestone-rail-scroll" aria-label="Milestone navigation">
+      <div class="milestone-groups" id="milestone-groups"></div>
+    </div>
+    <div class="milestone-detail" id="milestone-detail" aria-live="polite" aria-atomic="true"></div>
   </section>
 
   <!-- Scoreboard -->
@@ -625,6 +680,76 @@ const TASK_DATES = {
   'Task 2': '8 Dec 2026',
   'Task 3': '8 Dec 2026'
 };
+
+const MILESTONE_PHASES = [
+  { id: 'attention', label: '1 · Attention Forms', range: '1–3', first: 1, last: 3 },
+  { id: 'value', label: '2 · First Value Loop', range: '4–7', first: 4, last: 7 },
+  { id: 'network', label: '3 · Product & Network', range: '8–14', first: 8, last: 14 },
+  { id: 'self-funding', label: '4 · Self-Funding', range: '15–18', first: 15, last: 18 }
+];
+
+const JOURNEY_MILESTONES = [
+  'Attention attempts are made',
+  'One of attempts become attention tornado',
+  'New Users appear using the serverless',
+  'First real blockchain transfer happens',
+  'Enough blockchain value is created so that it is transferred to Navier Stokes',
+  'Navier Stokes appreciates a little',
+  'First 10 cycles repeat of value transfer into Navier Stokes',
+  'A totally new application of serverless is detected',
+  'Consumption of serverless reaches a tipping point',
+  'The consumption reaches J curve',
+  'First independent cashflow emerges',
+  'Clones start appearing',
+  'Network effect in RanchiMall becomes stronger holding fort against clones',
+  'RanchiMall Messenger starts demonstrating Network effects',
+  'The value transfer to Navier Stokes reaches no turning point',
+  'Part of the value flows back to the system to self-fund everything starting from step 1',
+  'Initial self-funding is achieved. Self funding needs expenses lower than withdrawal value from Navier Stokes.',
+  'Sustained self-funding is achieved: Demand is always higher than supply. Liquidity is always higher than self-funding expenses. System expenses is always lower than withdrawal value from Navier Stokes'
+];
+
+let selectedMilestone = 1;
+
+function renderMilestoneDetail() {
+  const detail = document.getElementById('milestone-detail');
+  if (!detail) return;
+  const text = JOURNEY_MILESTONES[selectedMilestone - 1];
+  detail.innerHTML = `
+    <h3 class="milestone-detail-heading">
+      <span class="milestone-detail-number">Milestone ${selectedMilestone}</span>
+      <span>${esc(text)}</span>
+    </h3>
+  `;
+}
+
+function renderMilestones() {
+  const groups = document.getElementById('milestone-groups');
+  if (!groups) return;
+  groups.innerHTML = MILESTONE_PHASES.map(phase => {
+    const buttons = JOURNEY_MILESTONES.slice(phase.first - 1, phase.last).map((text, index) => {
+      const number = phase.first + index;
+      return `<button type="button" class="milestone-step" data-milestone-id="${number}" aria-label="Show milestone ${number}: ${esc(text)}" aria-pressed="${number === selectedMilestone}">${number}</button>`;
+    }).join('');
+    return `<section class="milestone-phase" aria-label="${esc(phase.label)}">
+      <h3 class="milestone-phase-label">${esc(phase.label)}</h3>
+      <div class="milestone-phase-steps">${buttons}</div>
+      <p class="milestone-phase-range">${esc(phase.range)}</p>
+    </section>`;
+  }).join('');
+  renderMilestoneDetail();
+}
+
+document.getElementById('milestone-groups').addEventListener('click', event => {
+  const button = event.target.closest('[data-milestone-id]');
+  if (!button) return;
+  selectedMilestone = Number(button.dataset.milestoneId);
+  document.querySelectorAll('.milestone-step').forEach(step => {
+    step.setAttribute('aria-pressed', String(Number(step.dataset.milestoneId) === selectedMilestone));
+  });
+  renderMilestoneDetail();
+});
+renderMilestones();
 
 // Fallback data if opened via file:// where fetch('students.json') is blocked by browser CORS
 const FALLBACK_DATA = {
