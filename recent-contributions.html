@@ -27,11 +27,13 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 15
 .collab-x{padding:0 2px;color:#aebacc;font:700 14px/1 var(--head)}
 .stellar-logo-wrap{display:inline-flex;align-items:center;padding:4px 10px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:#fff}
 .stellar-logo{display:block;width:auto;height:24px;object-fit:contain}
-.owner-pill{display:inline-flex;align-items:center;padding:4px 10px;border:1px solid rgba(24,211,255,.72);border-radius:999px;background:rgba(24,211,255,.1);color:#35ddf7;font:700 11px/1 var(--head);letter-spacing:.04em;text-transform:uppercase}
 .header-nav{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
 .header-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 13px;border:1.5px solid rgba(229,240,255,.68);border-radius:11px;background:transparent;color:#f4f8ff;font:600 13px/1 var(--head);letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .15s,color .15s,background-color .15s,transform .1s}
 .header-btn:hover{transform:translateY(-1px);border-color:#36d9ff;background:rgba(34,201,255,.1);color:#6ce8ff}
-.mobile-menu-toggle{display:none;align-items:center;justify-content:center;width:40px;height:38px;padding:0;border:1px solid rgba(229,240,255,.68);border-radius:10px;background:transparent;color:#f4f8ff;cursor:pointer}
+.theme-icon-btn,.mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:36px;padding:0;border:1.5px solid rgba(229,240,255,.68);border-radius:11px;background:transparent;color:#f4f8ff;cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
+.theme-icon-btn svg{width:19px;height:19px}
+.theme-icon-btn:hover,.mobile-menu-toggle:hover,.mobile-menu-toggle[aria-expanded="true"]{border-color:#36d9ff;background:rgba(34,201,255,.1);color:#6ce8ff}
+.mobile-menu-toggle{display:none}
 .mobile-menu-toggle svg{width:21px;height:21px}
 main{width:min(900px,100%);margin:0 auto;padding:28px 18px 48px}
 .page-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
@@ -51,28 +53,28 @@ h1{margin:0;font:700 clamp(23px,4vw,32px)/1.15 var(--head);letter-spacing:-.02em
 .milestone{flex:0 0 auto;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--attention) 12%,var(--surface));color:var(--attention);font:600 11px/1.2 var(--head);white-space:nowrap}
 .impact-description{margin:7px 0 0;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
 .empty{margin:28px 0;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);text-align:center}
-@media(max-width:720px){.top-bar-inner{flex-wrap:nowrap;padding:8px 12px;gap:10px}.brand-group{width:auto;flex:1 1 auto;justify-content:flex-start;gap:8px;flex-wrap:nowrap;min-width:0}.brand-logo{width:32px;height:32px;flex-basis:32px}.brand-name{font-size:17px}.stellar-logo-wrap{padding:3px 8px}.stellar-logo{height:20px}.owner-pill{display:none}.mobile-menu-toggle{display:inline-flex;flex:0 0 40px}.header-nav{display:none;position:absolute;top:calc(100% - 1px);right:12px;z-index:2;width:min(250px,calc(100vw - 24px));margin:0;padding:9px;flex-direction:column;align-items:stretch;gap:6px;overflow:visible;border:1px solid rgba(90,185,255,.32);border-radius:12px;background:#07101f;box-shadow:0 12px 28px rgba(0,0,0,.3)}.header-nav.is-open{display:flex}.header-btn{width:100%;height:40px;padding:0 12px;justify-content:flex-start;font-size:12px}main{padding:20px 12px 34px}.page-head{align-items:flex-start;margin-bottom:16px}.student-impact{padding:14px;border-radius:13px}.student-head{align-items:flex-start}.student-name{font-size:17px}.impact-title{font-size:14px}.impact-description{font-size:13px}}
-@media(max-width:380px){.top-bar-inner{padding-inline:10px;gap:7px}.brand-group{gap:6px}.brand-name{font-size:16px}.stellar-logo-wrap{padding:3px 6px}.stellar-logo{height:18px}.mobile-menu-toggle{width:37px;height:36px;flex-basis:37px}}
+@media(max-width:720px){.top-bar-inner{flex-wrap:nowrap;padding:8px 12px;gap:10px}.brand-group{width:auto;flex:1 1 auto;justify-content:flex-start;gap:8px;flex-wrap:nowrap;min-width:0}.brand-logo{width:32px;height:32px;flex-basis:32px}.brand-name{font-size:17px}.stellar-logo-wrap{padding:3px 8px}.stellar-logo{height:20px}.mobile-menu-toggle{display:inline-flex;flex:0 0 40px}.theme-icon-btn{flex-basis:40px;width:40px;height:38px}.header-nav{display:none;position:absolute;top:calc(100% - 1px);right:12px;z-index:2;width:min(250px,calc(100vw - 24px));margin:0;padding:9px;flex-direction:column;align-items:stretch;gap:6px;overflow:visible;border:1px solid rgba(90,185,255,.32);border-radius:12px;background:#07101f;box-shadow:0 12px 28px rgba(0,0,0,.3)}.header-nav.is-open{display:flex}.header-btn{width:100%;height:40px;padding:0 12px;justify-content:flex-start;font-size:12px}main{padding:20px 12px 34px}.page-head{align-items:flex-start;margin-bottom:16px}.student-impact{padding:14px;border-radius:13px}.student-head{align-items:flex-start}.student-name{font-size:17px}.impact-title{font-size:14px}.impact-description{font-size:13px}}
+@media(max-width:380px){.top-bar-inner{padding-inline:10px;gap:7px}.brand-group{gap:6px}.brand-name{font-size:16px}.stellar-logo-wrap{padding:3px 6px}.stellar-logo{height:18px}.mobile-menu-toggle{width:37px;height:36px;flex-basis:37px}.theme-icon-btn{width:37px;height:36px;flex-basis:37px}}
 </style>
 </head>
 <body>
 <header class="top-bar">
   <div class="top-bar-inner">
     <div class="brand-group">
-      <a class="brand" href="index.html#overview">
+      <a class="brand" href="index.html#top">
         <img class="brand-logo" src="assets/ranchimall-logo.png" alt="RanchiMall Logo">
         <span class="brand-name">RanchiMall</span>
       </a>
       <span class="collab-x" aria-hidden="true">×</span>
       <div class="stellar-logo-wrap" title="Stellar Institute of Technology"><img class="stellar-logo" src="assets/stellar-logo.png" alt="Stellar Institute of Technology Logo"></div>
-      <span class="owner-pill">Stellar Campaign</span>
     </div>
     <nav class="header-nav" id="header-nav" aria-label="Page navigation">
-      <a class="header-btn" href="index.html#overview">Overview</a>
       <a class="header-btn" href="index.html#milestones">Milestones</a>
       <a class="header-btn" href="recent-contributions.html" aria-current="page">Recent Contributions</a>
-      <button class="header-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Dark Mode</button>
     </nav>
+    <button class="theme-icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+    </button>
     <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="header-nav" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
@@ -87,7 +89,14 @@ h1{margin:0;font:700 clamp(23px,4vw,32px)/1.15 var(--head);letter-spacing:-.02em
 </main>
 <script>
 const themeToggle = document.getElementById('theme-toggle');
-function syncThemeToggleLabel(){themeToggle.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? 'Light Mode' : 'Dark Mode'}
+function syncThemeToggleLabel(){
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  themeToggle.innerHTML = isDark
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>';
+  themeToggle.setAttribute('aria-label',isDark?'Switch to light mode':'Switch to dark mode');
+  themeToggle.title = isDark?'Switch to light mode':'Switch to dark mode';
+}
 syncThemeToggleLabel();
 themeToggle.addEventListener('click', () => {
   const nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';

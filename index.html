@@ -74,14 +74,6 @@ body{
   background:#FFFFFF;border:1px solid var(--line);
 }
 .stellar-logo{height:24px;width:auto;display:block;object-fit:contain}
-.owner-pill{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:4px 10px;border-radius:999px;
-  background:color-mix(in srgb,var(--attention) 12%,transparent);
-  color:var(--attention);
-  font:700 11px/1 var(--head);letter-spacing:.04em;text-transform:uppercase;
-}
-
 .header-nav{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
 .header-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
@@ -93,15 +85,16 @@ body{
 }
 .header-btn:hover{border-color:var(--attention);color:var(--attention);transform:translateY(-1px)}
 .header-btn:active{transform:scale(.97)}
-.mobile-menu-toggle{display:none;align-items:center;justify-content:center;width:40px;height:38px;padding:0;border:1px solid rgba(229,240,255,.68);border-radius:10px;background:transparent;color:#f4f8ff;cursor:pointer}
+.theme-icon-btn,.mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:36px;padding:0;border:1.5px solid rgba(229,240,255,.68);border-radius:11px;background:transparent;color:#f4f8ff;cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
+.theme-icon-btn svg{width:19px;height:19px}
+.theme-icon-btn:hover,.mobile-menu-toggle:hover,.mobile-menu-toggle[aria-expanded="true"]{border-color:#36d9ff;background:rgba(34,201,255,.1);color:#6ce8ff}
+.mobile-menu-toggle{display:none}
 .mobile-menu-toggle svg{width:21px;height:21px}
-.mobile-menu-toggle:hover,.mobile-menu-toggle[aria-expanded="true"]{border-color:#36d9ff;background:rgba(34,201,255,.1);color:#6ce8ff}
 .top-bar{background:rgba(3,9,22,.96);border-bottom-color:rgba(59,174,255,.28)}
 .brand{color:#f4f8ff}
 .brand-name{color:#f4f8ff}
 .collab-x{color:#aebacc}
 .stellar-logo-wrap{background:#fff;border-color:rgba(255,255,255,.35)}
-.owner-pill{background:rgba(24,211,255,.1);color:#35ddf7;border:1px solid rgba(24,211,255,.72)}
 .top-bar .header-btn{border-color:rgba(229,240,255,.68);background:transparent;color:#f4f8ff}
 .top-bar .header-btn:hover{border-color:#36d9ff;background:rgba(34,201,255,.1);color:#6ce8ff}
 
@@ -520,8 +513,8 @@ footer strong{color:var(--ink)}
   .brand-name{font-size:17px}
   .stellar-logo-wrap{padding:3px 8px}
   .stellar-logo{height:20px}
-  .owner-pill{display:none}
   .mobile-menu-toggle{display:inline-flex;flex:0 0 40px}
+  .theme-icon-btn{flex-basis:40px;width:40px;height:38px}
   .header-nav{
     display:none;position:absolute;top:calc(100% - 1px);right:12px;z-index:2;
     width:min(250px,calc(100vw - 24px));margin:0;padding:9px;
@@ -604,6 +597,7 @@ footer strong{color:var(--ink)}
   .stellar-logo-wrap{padding:3px 6px}
   .stellar-logo{height:18px}
   .mobile-menu-toggle{width:37px;height:36px;flex-basis:37px}
+  .theme-icon-btn{width:37px;height:36px;flex-basis:37px}
   .card.hero-banner{padding:15px}
   .hero-content{padding-top:67px}
   .hero-logo{width:64px;height:64px;top:12px;right:12px}
@@ -621,7 +615,7 @@ footer strong{color:var(--ink)}
 <header class="top-bar">
   <div class="top-bar-inner">
     <div class="brand-group">
-      <a class="brand" href="#overview">
+      <a class="brand" href="#top">
         <img class="brand-logo" src="assets/ranchimall-logo.png" alt="RanchiMall Logo">
         <span class="brand-name">RanchiMall</span>
       </a>
@@ -629,15 +623,15 @@ footer strong{color:var(--ink)}
       <div class="stellar-logo-wrap" title="Stellar Institute of Technology">
         <img class="stellar-logo" src="assets/stellar-logo.png" alt="Stellar Institute of Technology Logo">
       </div>
-      <span class="owner-pill">Stellar Campaign</span>
     </div>
 
     <nav class="header-nav" id="header-nav" aria-label="Page navigation">
-      <a class="header-btn" href="#overview">Overview</a>
       <a class="header-btn" href="#milestones">Milestones</a>
       <a class="header-btn" href="recent-contributions.html">Recent Contributions</a>
-      <button class="header-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
     </nav>
+    <button class="theme-icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+    </button>
     <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="header-nav" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
@@ -645,8 +639,8 @@ footer strong{color:var(--ink)}
 </header>
 
 <main class="wrap">
-  <!-- Overview -->
-  <section class="card hero-banner" id="overview">
+  <!-- Hero -->
+  <section class="card hero-banner" id="top">
     <img class="hero-logo" src="assets/navier-stokes-logo.png" alt="Navier Stokes logo">
     <div class="hero-content">
       <span class="badge">Attention Creation · Navier Stokes Ecosystem</span>
@@ -731,7 +725,12 @@ footer strong{color:var(--ink)}
   const btn = document.getElementById('theme-toggle');
   function syncLabel(){
     const t = document.documentElement.getAttribute('data-theme') || 'light';
-    btn.textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+    const isDark = t === 'dark';
+    btn.innerHTML = isDark
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>';
+    btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
   }
   syncLabel();
   btn.addEventListener('click', () => {
