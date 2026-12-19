@@ -8,11 +8,31 @@
 <link rel="icon" type="image/png" href="assets/ranchimall-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){try{var saved=localStorage.getItem('theme');var prefersDark=window.matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.setAttribute('data-theme',saved||(prefersDark?'dark':'light'))}catch(e){}})();
+</script>
 <style>
 :root{--bg:#eef2f5;--surface:#fff;--ink:#13202b;--muted:#5b6b78;--line:#dce3e8;--attention:#0e7c86;--head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Figtree","Segoe UI",system-ui,sans-serif;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#0f171d;--surface:#17222a;--ink:#e8eef2;--muted:#93a4b0;--line:#26343e;--attention:#3cc4cf;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f171d;--surface:#17222a;--ink:#e8eef2;--muted:#93a4b0;--line:#26343e;--attention:#3cc4cf;color-scheme:dark}
+:root[data-theme="light"]{--bg:#eef2f5;--surface:#fff;--ink:#13202b;--muted:#5b6b78;--line:#dce3e8;--attention:#0e7c86;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body)}
+.top-bar{position:sticky;top:0;z-index:100;background:rgba(3,9,22,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(59,174,255,.28)}
+.top-bar-inner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;width:min(1200px,100%);margin:0 auto;padding:12px clamp(16px,3vw,32px);flex-wrap:wrap}
+.brand-group{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#f4f8ff;text-decoration:none;user-select:none}
+.brand-logo{width:38px;height:38px;flex:0 0 38px;border-radius:50%;object-fit:contain}
+.brand-name{color:#f4f8ff;font:700 19px/1.15 var(--head);letter-spacing:-.02em}
+.collab-x{padding:0 2px;color:#aebacc;font:700 14px/1 var(--head)}
+.stellar-logo-wrap{display:inline-flex;align-items:center;padding:4px 10px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:#fff}
+.stellar-logo{display:block;width:auto;height:24px;object-fit:contain}
+.owner-pill{display:inline-flex;align-items:center;padding:4px 10px;border:1px solid rgba(24,211,255,.72);border-radius:999px;background:rgba(24,211,255,.1);color:#35ddf7;font:700 11px/1 var(--head);letter-spacing:.04em;text-transform:uppercase}
+.header-nav{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
+.header-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 13px;border:1.5px solid rgba(229,240,255,.68);border-radius:11px;background:transparent;color:#f4f8ff;font:600 13px/1 var(--head);letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .15s,color .15s,background-color .15s,transform .1s}
+.header-btn:hover{transform:translateY(-1px);border-color:#36d9ff;background:rgba(34,201,255,.1);color:#6ce8ff}
+.mobile-menu-toggle{display:none;align-items:center;justify-content:center;width:40px;height:38px;padding:0;border:1px solid rgba(229,240,255,.68);border-radius:10px;background:transparent;color:#f4f8ff;cursor:pointer}
+.mobile-menu-toggle svg{width:21px;height:21px}
 main{width:min(900px,100%);margin:0 auto;padding:28px 18px 48px}
 .page-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
 h1{margin:0;font:700 clamp(23px,4vw,32px)/1.15 var(--head);letter-spacing:-.02em}
@@ -31,10 +51,33 @@ h1{margin:0;font:700 clamp(23px,4vw,32px)/1.15 var(--head);letter-spacing:-.02em
 .milestone{flex:0 0 auto;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--attention) 12%,var(--surface));color:var(--attention);font:600 11px/1.2 var(--head);white-space:nowrap}
 .impact-description{margin:7px 0 0;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
 .empty{margin:28px 0;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);text-align:center}
-@media(max-width:540px){main{padding:20px 12px 34px}.page-head{align-items:flex-start;margin-bottom:16px}.student-impact{padding:14px;border-radius:13px}.student-head{align-items:flex-start}.student-name{font-size:17px}.impact-title{font-size:14px}.impact-description{font-size:13px}}
+@media(max-width:720px){.top-bar-inner{flex-wrap:nowrap;padding:8px 12px;gap:10px}.brand-group{width:auto;flex:1 1 auto;justify-content:flex-start;gap:8px;flex-wrap:nowrap;min-width:0}.brand-logo{width:32px;height:32px;flex-basis:32px}.brand-name{font-size:17px}.stellar-logo-wrap{padding:3px 8px}.stellar-logo{height:20px}.owner-pill{display:none}.mobile-menu-toggle{display:inline-flex;flex:0 0 40px}.header-nav{display:none;position:absolute;top:calc(100% - 1px);right:12px;z-index:2;width:min(250px,calc(100vw - 24px));margin:0;padding:9px;flex-direction:column;align-items:stretch;gap:6px;overflow:visible;border:1px solid rgba(90,185,255,.32);border-radius:12px;background:#07101f;box-shadow:0 12px 28px rgba(0,0,0,.3)}.header-nav.is-open{display:flex}.header-btn{width:100%;height:40px;padding:0 12px;justify-content:flex-start;font-size:12px}main{padding:20px 12px 34px}.page-head{align-items:flex-start;margin-bottom:16px}.student-impact{padding:14px;border-radius:13px}.student-head{align-items:flex-start}.student-name{font-size:17px}.impact-title{font-size:14px}.impact-description{font-size:13px}}
+@media(max-width:380px){.top-bar-inner{padding-inline:10px;gap:7px}.brand-group{gap:6px}.brand-name{font-size:16px}.stellar-logo-wrap{padding:3px 6px}.stellar-logo{height:18px}.mobile-menu-toggle{width:37px;height:36px;flex-basis:37px}}
 </style>
 </head>
 <body>
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <div class="brand-group">
+      <a class="brand" href="index.html#overview">
+        <img class="brand-logo" src="assets/ranchimall-logo.png" alt="RanchiMall Logo">
+        <span class="brand-name">RanchiMall</span>
+      </a>
+      <span class="collab-x" aria-hidden="true">×</span>
+      <div class="stellar-logo-wrap" title="Stellar Institute of Technology"><img class="stellar-logo" src="assets/stellar-logo.png" alt="Stellar Institute of Technology Logo"></div>
+      <span class="owner-pill">Stellar Campaign</span>
+    </div>
+    <nav class="header-nav" id="header-nav" aria-label="Page navigation">
+      <a class="header-btn" href="index.html#overview">Overview</a>
+      <a class="header-btn" href="index.html#milestones">Milestones</a>
+      <a class="header-btn" href="recent-contributions.html" aria-current="page">Recent Contributions</a>
+      <button class="header-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Dark Mode</button>
+    </nav>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="header-nav" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</header>
 <main>
   <header class="page-head">
     <h1>Recent Contributions</h1>
@@ -43,6 +86,25 @@ h1{margin:0;font:700 clamp(23px,4vw,32px)/1.15 var(--head);letter-spacing:-.02em
   <section id="contributions" aria-label="Student contributions" aria-live="polite"></section>
 </main>
 <script>
+const themeToggle = document.getElementById('theme-toggle');
+function syncThemeToggleLabel(){themeToggle.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? 'Light Mode' : 'Dark Mode'}
+syncThemeToggleLabel();
+themeToggle.addEventListener('click', () => {
+  const nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', nextTheme);
+  try{localStorage.setItem('theme', nextTheme)}catch(e){}
+  syncThemeToggleLabel();
+});
+(function(){
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const nav = document.getElementById('header-nav');
+  const topBar = document.querySelector('.top-bar');
+  function setOpen(open){nav.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')}
+  toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+  nav.addEventListener('click',event=>{if(event.target.closest('.header-btn'))setOpen(false)});
+  document.addEventListener('click',event=>{if(!topBar.contains(event.target))setOpen(false)});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')setOpen(false)});
+})();
 const JOURNEY_MILESTONES = [
   'Attention attempts are made',
   'One of attempts become attention tornado',
