@@ -85,18 +85,11 @@ body{
 }
 .header-btn:hover{border-color:var(--attention);color:var(--attention);transform:translateY(-1px)}
 .header-btn:active{transform:scale(.97)}
-.theme-icon-btn,.mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:36px;padding:0;border:1.5px solid rgba(229,240,255,.68);border-radius:11px;background:transparent;color:#f4f8ff;cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
+.theme-icon-btn,.mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:36px;padding:0;border:1.5px solid var(--line);border-radius:11px;background:transparent;color:var(--ink);cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
 .theme-icon-btn svg{width:19px;height:19px}
-.theme-icon-btn:hover,.mobile-menu-toggle:hover,.mobile-menu-toggle[aria-expanded="true"]{border-color:#36d9ff;background:rgba(34,201,255,.1);color:#6ce8ff}
+.theme-icon-btn:hover,.mobile-menu-toggle:hover,.mobile-menu-toggle[aria-expanded="true"]{border-color:var(--attention);background:color-mix(in srgb,var(--attention) 9%,transparent);color:var(--attention)}
 .mobile-menu-toggle{display:none}
 .mobile-menu-toggle svg{width:21px;height:21px}
-.top-bar{background:rgba(3,9,22,.96);border-bottom-color:rgba(59,174,255,.28)}
-.brand{color:#f4f8ff}
-.brand-name{color:#f4f8ff}
-.collab-x{color:#aebacc}
-.stellar-logo-wrap{background:#fff;border-color:rgba(255,255,255,.35)}
-.top-bar .header-btn{border-color:rgba(229,240,255,.68);background:transparent;color:#f4f8ff}
-.top-bar .header-btn:hover{border-color:#36d9ff;background:rgba(34,201,255,.1);color:#6ce8ff}
 
 /* Main Container */
 .wrap{width:min(1200px,100%);margin:0 auto;padding:28px clamp(16px,3vw,32px) 64px}
@@ -519,8 +512,8 @@ footer strong{color:var(--ink)}
     display:none;position:absolute;top:calc(100% - 1px);right:12px;z-index:2;
     width:min(250px,calc(100vw - 24px));margin:0;padding:9px;
     flex-direction:column;align-items:stretch;gap:6px;overflow:visible;
-    border:1px solid rgba(90,185,255,.32);border-radius:12px;
-    background:#07101f;box-shadow:0 12px 28px rgba(0,0,0,.3);
+    border:1px solid var(--line);border-radius:12px;
+    background:var(--surface);box-shadow:0 12px 28px rgba(0,0,0,.18);
   }
   .header-nav.is-open{display:flex}
   .header-btn{width:100%;height:40px;padding:0 12px;justify-content:flex-start;font-size:12px}
