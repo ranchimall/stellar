@@ -7,13 +7,6 @@
     "marketCapUsd": 407000,
     "xPostUrl": "",
     "lastUpdated": "2026-12-06",
-    "attentionScorePoints": {
-      "xPosts": 10,
-      "images": 10,
-      "videos": 10,
-      "techDiscussions": 10,
-      "technicalDocuments": 10
-    },
     "interestOptions": [
       "Coding",
       "Social Media",
@@ -30,7 +23,27 @@
       "Entrepreneur",
       "AI",
       "Visual Creator"
-    ]
+    ],
+    "taskCatalog": [
+      {
+        "taskID": "task-001",
+        "title": "Find high value Blockchain points for RanchiMall Messenger"
+      },
+      {
+        "taskID": "task-002",
+        "title": "Generate one transaction from DOGECOIN to NAVIERSTOK"
+      },
+      {
+        "taskID": "task-003",
+        "title": "Convert Serverless Messenger from Android to iOS platform"
+      },
+      {
+        "taskID": "task-004",
+        "title": "Short Skit explaining the difference between cloud serverless and server-free communication"
+      }
+    ],
+    "currentMilestoneID": 1,
+    "completedMilestoneIDs": []
   },
   "students": [
     {
@@ -102,9 +115,25 @@
           "links": []
         }
       },
-      "assignedTask": {
-        "title": "Find high value Blockchain points for RanchiMall Messenger"
-      }
+      "attentionScore": 0,
+      "assignedTasks": [
+        {
+          "taskID": "task-003",
+          "comments": []
+        }
+      ],
+      "impacts": [
+        {
+          "title": "",
+          "description": ""
+        }
+      ],
+      "milestoneProgress": [
+        {
+          "milestoneID": 1,
+          "status": "active"
+        }
+      ]
     },
     {
       "id": 2,
@@ -185,9 +214,25 @@
           ]
         }
       },
-      "assignedTask": {
-        "title": "Find high value Blockchain points for RanchiMall Messenger"
-      }
+      "attentionScore": 0,
+      "assignedTasks": [
+        {
+          "taskID": "task-001",
+          "comments": []
+        }
+      ],
+      "impacts": [
+        {
+          "title": "",
+          "description": ""
+        }
+      ],
+      "milestoneProgress": [
+        {
+          "milestoneID": 1,
+          "status": "active"
+        }
+      ]
     },
     {
       "id": 4,
@@ -255,9 +300,25 @@
           ]
         }
       },
-      "assignedTask": {
-        "title": "Find high value Blockchain points for RanchiMall Messenger"
-      }
+      "attentionScore": 0,
+      "assignedTasks": [
+        {
+          "taskID": "task-001",
+          "comments": []
+        }
+      ],
+      "impacts": [
+        {
+          "title": "",
+          "description": ""
+        }
+      ],
+      "milestoneProgress": [
+        {
+          "milestoneID": 1,
+          "status": "active"
+        }
+      ]
     },
     {
       "id": 5,
@@ -338,9 +399,25 @@
           ]
         }
       },
-      "assignedTask": {
-        "title": "Find high value Blockchain points for RanchiMall Messenger"
-      }
+      "attentionScore": 0,
+      "assignedTasks": [
+        {
+          "taskID": "task-001",
+          "comments": []
+        }
+      ],
+      "impacts": [
+        {
+          "title": "",
+          "description": ""
+        }
+      ],
+      "milestoneProgress": [
+        {
+          "milestoneID": 1,
+          "status": "active"
+        }
+      ]
     },
     {
       "id": 6,
@@ -412,9 +489,31 @@
           ]
         }
       },
-      "assignedTask": {
-        "title": "Find high value Blockchain points for RanchiMall Messenger"
-      }
+      "attentionScore": 200,
+      "assignedTasks": [
+        {
+          "taskID": "task-001",
+          "comments": []
+        }
+      ],
+      "impacts": [
+        {
+          "title": "Autobase Serverless",
+          "description": "Discussions to illustrate how an Autobase-based database can achieve consistency in serverless mode.",
+          "milestoneID": 1
+        },
+        {
+          "title": "Android Termux",
+          "description": "Discussions to identify the potential of Termux for creating peer-to-peer apps on regular Android phones without rooting.",
+          "milestoneID": 1
+        }
+      ],
+      "milestoneProgress": [
+        {
+          "milestoneID": 1,
+          "status": "active"
+        }
+      ]
     },
     {
       "id": 7,
@@ -478,9 +577,25 @@
           "links": []
         }
       },
-      "assignedTask": {
-        "title": "Find high value Blockchain points for RanchiMall Messenger"
-      }
+      "attentionScore": 0,
+      "assignedTasks": [
+        {
+          "taskID": "task-003",
+          "comments": []
+        }
+      ],
+      "impacts": [
+        {
+          "title": "",
+          "description": ""
+        }
+      ],
+      "milestoneProgress": [
+        {
+          "milestoneID": 1,
+          "status": "active"
+        }
+      ]
     },
     {
       "id": 8,
@@ -541,9 +656,25 @@
           ]
         }
       },
-      "assignedTask": {
-        "title": "Find high value Blockchain points for RanchiMall Messenger"
-      }
+      "attentionScore": 0,
+      "assignedTasks": [
+        {
+          "taskID": "task-001",
+          "comments": []
+        }
+      ],
+      "impacts": [
+        {
+          "title": "",
+          "description": ""
+        }
+      ],
+      "milestoneProgress": [
+        {
+          "milestoneID": 1,
+          "status": "active"
+        }
+      ]
     },
     {
       "id": 9,
@@ -606,9 +737,25 @@
           "links": []
         }
       },
-      "assignedTask": {
-        "title": "Find high value Blockchain points for RanchiMall Messenger"
-      }
+      "attentionScore": 0,
+      "assignedTasks": [
+        {
+          "taskID": "task-001",
+          "comments": []
+        }
+      ],
+      "impacts": [
+        {
+          "title": "",
+          "description": ""
+        }
+      ],
+      "milestoneProgress": [
+        {
+          "milestoneID": 1,
+          "status": "active"
+        }
+      ]
     },
     {
       "id": 10,
@@ -664,9 +811,25 @@
           "links": []
         }
       },
-      "assignedTask": {
-        "title": "Find high value Blockchain points for RanchiMall Messenger"
-      }
+      "attentionScore": 0,
+      "assignedTasks": [
+        {
+          "taskID": "task-001",
+          "comments": []
+        }
+      ],
+      "impacts": [
+        {
+          "title": "",
+          "description": ""
+        }
+      ],
+      "milestoneProgress": [
+        {
+          "milestoneID": 1,
+          "status": "active"
+        }
+      ]
     },
     {
       "id": 11,
@@ -725,9 +888,25 @@
           "links": []
         }
       },
-      "assignedTask": {
-        "title": "Find high value Blockchain points for RanchiMall Messenger"
-      }
+      "attentionScore": 0,
+      "assignedTasks": [
+        {
+          "taskID": "task-001",
+          "comments": []
+        }
+      ],
+      "impacts": [
+        {
+          "title": "",
+          "description": ""
+        }
+      ],
+      "milestoneProgress": [
+        {
+          "milestoneID": 1,
+          "status": "active"
+        }
+      ]
     },
     {
       "id": 14,
@@ -777,9 +956,25 @@
           "links": []
         }
       },
-      "assignedTask": {
-        "title": "Find high value Blockchain points for RanchiMall Messenger"
-      }
+      "attentionScore": 0,
+      "assignedTasks": [
+        {
+          "taskID": "task-001",
+          "comments": []
+        }
+      ],
+      "impacts": [
+        {
+          "title": "",
+          "description": ""
+        }
+      ],
+      "milestoneProgress": [
+        {
+          "milestoneID": 1,
+          "status": "active"
+        }
+      ]
     },
     {
       "id": 16,
@@ -860,9 +1055,25 @@
           ]
         }
       },
-      "assignedTask": {
-        "title": "Find high value Blockchain points for RanchiMall Messenger"
-      }
+      "attentionScore": 0,
+      "assignedTasks": [
+        {
+          "taskID": "task-001",
+          "comments": []
+        }
+      ],
+      "impacts": [
+        {
+          "title": "",
+          "description": ""
+        }
+      ],
+      "milestoneProgress": [
+        {
+          "milestoneID": 1,
+          "status": "active"
+        }
+      ]
     },
     {
       "id": 17,
@@ -943,9 +1154,25 @@
           ]
         }
       },
-      "assignedTask": {
-        "title": "Find high value Blockchain points for RanchiMall Messenger"
-      }
+      "attentionScore": 0,
+      "assignedTasks": [
+        {
+          "taskID": "task-001",
+          "comments": []
+        }
+      ],
+      "impacts": [
+        {
+          "title": "",
+          "description": ""
+        }
+      ],
+      "milestoneProgress": [
+        {
+          "milestoneID": 1,
+          "status": "active"
+        }
+      ]
     },
     {
       "id": 18,
@@ -1012,9 +1239,25 @@
           ]
         }
       },
-      "assignedTask": {
-        "title": "Find high value Blockchain points for RanchiMall Messenger"
-      }
+      "attentionScore": 0,
+      "assignedTasks": [
+        {
+          "taskID": "task-001",
+          "comments": []
+        }
+      ],
+      "impacts": [
+        {
+          "title": "",
+          "description": ""
+        }
+      ],
+      "milestoneProgress": [
+        {
+          "milestoneID": 1,
+          "status": "active"
+        }
+      ]
     },
     {
       "id": 19,
@@ -1096,9 +1339,25 @@
           ]
         }
       },
-      "assignedTask": {
-        "title": "Find high value Blockchain points for RanchiMall Messenger"
-      }
+      "attentionScore": 0,
+      "assignedTasks": [
+        {
+          "taskID": "task-004",
+          "comments": []
+        }
+      ],
+      "impacts": [
+        {
+          "title": "",
+          "description": ""
+        }
+      ],
+      "milestoneProgress": [
+        {
+          "milestoneID": 1,
+          "status": "active"
+        }
+      ]
     }
   ]
 }

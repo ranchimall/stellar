@@ -94,6 +94,14 @@ body{
 }
 .header-btn:hover{border-color:var(--attention);color:var(--attention);transform:translateY(-1px)}
 .header-btn:active{transform:scale(.97)}
+.top-bar{background:rgba(3,9,22,.96);border-bottom-color:rgba(59,174,255,.28)}
+.brand{color:#f4f8ff}
+.brand-name{color:#f4f8ff}
+.brand-sub,.collab-x{color:#aebacc}
+.stellar-logo-wrap{background:#fff;border-color:rgba(255,255,255,.35)}
+.owner-pill{background:rgba(24,211,255,.1);color:#35ddf7;border:1px solid rgba(24,211,255,.72)}
+.top-bar .header-btn{border-color:rgba(229,240,255,.68);background:transparent;color:#f4f8ff}
+.top-bar .header-btn:hover{border-color:#36d9ff;background:rgba(34,201,255,.1);color:#6ce8ff}
 
 /* Main Container */
 .wrap{width:min(1200px,100%);margin:0 auto;padding:28px clamp(16px,3vw,32px) 64px}
@@ -108,7 +116,23 @@ body{
 :root[data-theme="dark"] .card{box-shadow:0 20px 54px rgba(0,0,0,.28)}
 
 /* Hero */
-.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero-banner{position:relative;isolation:isolate;overflow:hidden;min-height:390px;padding:clamp(24px,4vw,46px);border:1px solid rgba(37,180,255,.35);border-radius:24px;background:#020a18 url('assets/navier-stokes-banner-bg.png') center/cover no-repeat;box-shadow:0 18px 48px rgba(0,45,112,.24);color:#f5f9ff}
+.hero-banner::before{position:absolute;inset:0;z-index:-1;content:'';background:linear-gradient(90deg,rgba(1,8,20,.58) 0%,rgba(1,8,20,.3) 54%,rgba(1,8,20,.04) 100%)}
+.hero-content{position:relative;z-index:2;max-width:min(760px,68%)}
+.hero-banner .badge{margin-bottom:12px;background:transparent;color:#48ddff;padding:0;font-size:11px;letter-spacing:.1em}
+.hero-banner h1{font-size:clamp(32px,4.2vw,54px);line-height:1.04;margin-bottom:12px;color:#f6f9ff}
+.hero-highlight{color:#42dcff}
+.hero-banner .lead{max-width:68ch;color:rgba(243,248,255,.91);font-size:clamp(14px,1.35vw,17px)}
+.hero-logo{position:absolute;z-index:1;top:50%;right:4%;width:clamp(190px,25vw,310px);height:auto;transform:translateY(-50%);filter:drop-shadow(0 8px 24px rgba(0,153,255,.28))}
+.hero-stats{position:relative;z-index:2;display:flex;align-items:center;gap:24px;width:max-content;max-width:100%;margin-top:25px;padding:11px 17px;border:1.5px solid rgba(36,213,255,.9);border-radius:14px;background:rgba(2,15,35,.7);box-shadow:0 6px 22px rgba(0,0,0,.18)}
+.hero-stat{display:flex;align-items:center;gap:12px;min-width:0}
+.hero-stat-icon{width:34px;height:34px;flex:0 0 34px;color:#19dafa}
+.hero-stat-copy{min-width:0}
+.hero-stat-label{color:#f0f5ff;font:600 12px/1.3 var(--head)}
+.hero-stat-value{margin-top:2px;color:#22d9ff;font:700 clamp(22px,2.6vw,32px)/1 var(--head);white-space:nowrap}
+.hero-stat-divider{width:1px;height:48px;background:#23d8ff}
+.hero-banner #kpi-students{color:#f6f9ff}
+.hero-banner #kpi-mcap{color:#22d9ff}
 .badge{
   display:inline-flex;align-items:center;gap:6px;
   padding:5px 11px;border-radius:9px;
@@ -169,7 +193,7 @@ h2{font:700 clamp(20px,2.4vw,26px)/1.2 var(--head);letter-spacing:-.02em;margin:
 }
 .student-card{
   display:flex;flex-direction:column;gap:14px;min-width:0;
-  background:var(--bg);border:1px solid var(--line);border-radius:18px;
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
   padding:18px;transition:border-color .15s,box-shadow .15s;
 }
 .student-card:hover{
@@ -179,7 +203,7 @@ h2{font:700 clamp(20px,2.4vw,26px)/1.2 var(--head);letter-spacing:-.02em;margin:
 :root[data-theme="dark"] .student-card:hover{box-shadow:0 10px 28px rgba(0,0,0,.24)}
 
 .sc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.sc-person{display:flex;align-items:center;gap:12px;min-width:0}
+.sc-person{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0}
 .sc-avatar{
   width:42px;height:42px;border-radius:50%;flex-shrink:0;
   display:inline-flex;align-items:center;justify-content:center;
@@ -206,47 +230,100 @@ h2{font:700 clamp(20px,2.4vw,26px)/1.2 var(--head);letter-spacing:-.02em;margin:
   margin-right:5px;color:var(--attention);font:700 10px/1 var(--head);
   text-transform:uppercase;letter-spacing:.04em;
 }
-.sc-profile-panel,.sc-section-panel{
-  padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--surface);
-}
-.sc-attention{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 7px}
+.sc-profile-panel{padding:4px 2px 9px;border:0;background:transparent}
+.sc-attention{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;flex:0 0 auto;margin-left:8px;padding-left:12px;border-left:1px solid var(--line)}
 .sc-attention-label,.sc-section-title{font:700 10px/1.2 var(--head);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .sc-attention-value{font:700 17px/1.2 var(--head);color:var(--ink);white-space:nowrap}
-.sc-progress{height:8px;border-radius:999px;background:var(--bg);overflow:hidden;margin-bottom:13px}
-.sc-progress-fill{height:100%;border-radius:inherit;background:var(--attention)}
-.sc-section-title{font-size:11px;margin:0 0 8px}
+.sc-section-title{font-size:11px;margin:0}
+.sc-interest-row{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);min-width:0}
+.sc-interest-row .sc-section-title{white-space:nowrap}
+.sc-interest-row .sc-tag-list{min-width:0}
+.score-short-label{display:none}
+.sc-journey-banner{
+  position:relative;isolation:isolate;overflow:hidden;padding:20px;border-radius:16px;color:#fff;
+  background-color:#06182e;
+  background-image:linear-gradient(90deg,rgba(4,20,39,.22) 0%,rgba(4,20,39,.08) 55%,rgba(4,20,39,.02) 100%),url('assets/journey-subtle-bg.png');
+  background-size:cover;background-position:center,right 52%;
+  box-shadow:0 10px 24px rgba(4,20,39,.2);
+}
+.sc-journey-kicker{display:flex;align-items:center;gap:8px;color:#e8f8fb;font:700 10px/1.2 var(--head);letter-spacing:.07em;text-transform:uppercase}
+.sc-journey-kicker svg{width:19px;height:19px;flex:0 0 19px;color:#6de0df}
+.sc-journey-title{max-width:46ch;margin:12px 0 7px;color:#fff;font:700 clamp(18px,1.6vw,23px)/1.25 var(--head);text-wrap:pretty}
+.sc-journey-message{max-width:70ch;margin:0 0 17px;color:rgba(255,255,255,.9);font:500 clamp(12px,1vw,14px)/1.45 var(--body);text-wrap:pretty}
+.sc-journey-metrics{display:flex;align-items:center;gap:18px;width:max-content;max-width:100%;padding:10px 14px;border:1px solid rgba(255,255,255,.72);border-radius:13px;background:rgba(247,253,253,.94);color:#15232e;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.sc-journey-metric{display:flex;align-items:center;gap:9px;min-width:0}
+.sc-journey-metric-icon{width:24px;height:24px;flex:0 0 24px;color:var(--attention)}
+.sc-journey-metric-copy{display:flex;flex-direction:column;gap:2px}
+.sc-journey-metric-value{font:700 15px/1.1 var(--head);white-space:nowrap}
+.sc-journey-metric-label{color:var(--muted);font:600 10px/1.2 var(--body)}
+.sc-journey-divider{width:1px;height:34px;background:#a9c4c9}
+.sc-journey-personalized{padding:18px;background:color-mix(in srgb,var(--attention) 9%,var(--surface));color:var(--ink);box-shadow:none}
+.sc-journey-personalized .sc-journey-kicker{justify-content:space-between;color:var(--attention);font-size:11px;letter-spacing:.04em}
+.sc-journey-personalized .sc-journey-kicker svg{color:var(--attention)}
+.sc-journey-active{padding:5px 10px;border-radius:999px;background:#c9f1dc;color:#087b45;font:700 10px/1.2 var(--head);text-transform:uppercase}
+.sc-journey-personalized .sc-journey-title{max-width:none;margin:17px 0 9px;color:var(--ink);font-size:clamp(17px,1.5vw,21px)}
+.sc-journey-personalized .sc-journey-message{max-width:none;margin:0;color:var(--muted);font-size:clamp(12px,1vw,14px)}
+.sc-journey-personalized .sc-journey-message strong{color:var(--ink);font-weight:700}
+.sc-journey-personalized .sc-journey-rule{height:1px;margin:16px 0 13px;background:color-mix(in srgb,var(--attention) 20%,var(--line))}
+.sc-journey-personalized .sc-journey-metrics{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:none;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);box-shadow:none}
+.sc-journey-personalized .sc-journey-metric{gap:8px}
+.sc-journey-personalized .sc-journey-metric-copy{justify-content:center;gap:0}
+.sc-journey-personalized .sc-journey-metric-value{font:600 15px/1.2 var(--body);white-space:normal}
+.sc-journey-personalized .sc-journey-metric-label{font-size:11px}
+.sc-journey-personalized .sc-journey-metric:last-child{text-align:right}
+.sc-journey-personalized .sc-journey-metric:last-child .sc-journey-metric-copy{align-items:flex-end}
+.sc-journey-personalized .sc-journey-divider{display:none}
+.sc-impact-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;flex-wrap:wrap}
+.sc-impact-heading-row .sc-impact-title{min-width:0;flex:1 1 130px}
+.sc-milestone-tag{display:inline-flex;flex:0 0 auto;padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--attention) 10%,var(--surface));color:var(--attention);font:600 10px/1.2 var(--head);white-space:nowrap}
+.sc-impact-item{display:flex;align-items:flex-start;gap:11px;padding:11px 0 5px}
+.sc-task-milestone{margin:5px 0 0;color:var(--attention);font:600 10px/1.3 var(--body)}
 .sc-tag-list{display:flex;flex-wrap:wrap;gap:6px}
 .sc-tag{
   display:inline-flex;align-items:center;max-width:100%;padding:5px 9px;border-radius:999px;
   background:color-mix(in srgb,var(--attention) 12%,var(--surface));color:var(--attention);
   font:600 11px/1.2 var(--body);overflow-wrap:anywhere;
 }
-.sc-achievements .sc-tag:nth-child(3n+2){background:color-mix(in srgb,var(--consumption) 12%,var(--surface));color:var(--consumption)}
-.sc-achievements .sc-tag:nth-child(3n){background:color-mix(in srgb,var(--cashflow) 12%,var(--surface));color:var(--cashflow)}
-.sc-task{
-  padding:12px 13px;border-radius:14px;background:var(--surface);border:1px solid var(--line);
-}
-.sc-task-title{font:700 15px/1.3 var(--head);margin:5px 0;color:var(--ink)}
-.sc-task-description{margin:0;color:var(--muted);font:400 12.5px/1.45 var(--body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.sc-task-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;color:var(--muted);font:600 11px/1.2 var(--body)}
-.sc-task-xp{color:var(--attention);font:700 14px/1 var(--head);white-space:nowrap}
-.sc-contributions{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
-.sc-contributions summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;padding:11px 13px;min-height:58px}
-.sc-contributions summary::-webkit-details-marker{display:none}
-.sc-contributions summary::after{
-  content:'';width:8px;height:8px;flex:0 0 8px;
-  border-right:2px solid var(--attention);border-bottom:2px solid var(--attention);
-  transform:translateY(-2px) rotate(45deg);transition:transform .15s ease;
-}
-.sc-contributions[open] summary::after{transform:translateY(2px) rotate(225deg)}
-.sc-contrib-hint{display:block;margin-top:3px;color:var(--muted);font:400 11px/1.25 var(--body)}
-.sc-contributions .sc-scores{padding:0 12px 12px}
-.sc-contributions .task-tile{min-height:62px}
-.sc-intro-box{min-width:0}
+.sc-accordion{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.sc-accordion>summary{display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer;padding:9px 11px;min-height:43px}
+.sc-accordion>summary::-webkit-details-marker{display:none}
+.sc-accordion>summary::after{content:'';width:7px;height:7px;flex:0 0 7px;margin-left:auto;border-right:2px solid var(--attention);border-bottom:2px solid var(--attention);transform:translateY(-2px) rotate(45deg);transition:transform .15s ease}
+.sc-accordion[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.sc-accordion-icon{width:17px;height:17px;flex:0 0 17px;color:var(--attention)}
+.sc-accordion-label{font:700 13px/1.2 var(--head);color:var(--ink);white-space:nowrap}
+.sc-task-content{padding:0 11px 11px;border-top:1px solid var(--line)}
+.sc-task-item{padding:10px 0 3px}
+.sc-task-item+.sc-task-item{border-top:1px solid var(--line)}
+.sc-task-title{font:700 14px/1.35 var(--head);margin:0;color:var(--ink)}
+.sc-task-comments{padding-top:8px}
+.sc-task-comments-title{margin:0 0 6px;color:var(--muted);font:700 10px/1.2 var(--head);letter-spacing:.05em;text-transform:uppercase}
+.sc-comment-list{display:flex;flex-direction:column;gap:7px}
+.sc-comment{margin:0;padding:8px 10px;border-radius:9px;background:var(--bg);color:var(--ink);font:400 12.5px/1.45 var(--body);white-space:pre-wrap;word-break:break-word}
+.sc-comments-empty{margin:0;color:var(--muted);font:400 12px/1.4 var(--body);font-style:italic}
+.sc-impact-content{padding:0 11px 11px;border-top:1px solid var(--line)}
+.sc-impact-item{padding:10px 0 3px}
+.sc-impact-item+.sc-impact-item{border-top:1px solid var(--line)}
+.sc-impact-title{margin:0;color:var(--ink);font:700 13px/1.35 var(--head)}
+.sc-impact-description{margin:4px 0 0;color:var(--muted);font:400 12px/1.45 var(--body);white-space:pre-wrap;word-break:break-word}
+.sc-impact-empty{margin:10px 0 1px;color:var(--muted);font:400 12px/1.4 var(--body);font-style:italic}
+.sc-impact-item{display:flex;align-items:flex-start;gap:11px}
+.sc-impact-icon{width:38px;height:38px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:color-mix(in srgb,var(--attention) 11%,var(--surface));color:var(--attention)}
+.sc-impact-icon svg{width:22px;height:22px}
+.sc-impact-body{flex:1;min-width:0}
+.sc-intro-preview{min-width:0;flex:1;margin-left:8px;color:var(--muted);font:400 11px/1.25 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-intro-content{padding:10px 12px 12px;border-top:1px solid var(--line)}
+.sc-intro-content .sc-intro-text{font-size:13px}
 
 /* Attention to Self-Funding milestone journey */
 .milestone-section-title{margin:0 0 7px}
 .milestone-lead{margin:0 0 18px}
+.milestone-current-focus{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--attention) 30%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--attention) 7%,var(--surface))}
+.milestone-current-badge{flex:0 0 auto;padding:5px 8px;border-radius:999px;background:var(--attention);color:#fff;font:700 9px/1 var(--head);letter-spacing:.04em;text-transform:uppercase}
+.milestone-current-text{color:var(--ink);font:600 12px/1.35 var(--body)}
+.milestone-celebration{margin:0 0 12px;padding:11px 13px;border:1px solid #9bd5b7;border-radius:12px;background:#e7f7ee;color:#145b37}
+.milestone-celebration[hidden]{display:none}
+.milestone-celebration-title{display:block;font:700 12px/1.3 var(--head)}
+.milestone-celebration-copy{display:block;margin-top:3px;font:400 11px/1.4 var(--body)}
 .milestone-rail-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:5px}
 .milestone-groups{display:grid;grid-template-columns:3fr 4fr 7fr 4fr;gap:6px;min-width:940px}
 .milestone-phase{min-width:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--attention) 9%,var(--surface))}
@@ -259,7 +336,7 @@ h2{font:700 clamp(20px,2.4vw,26px)/1.2 var(--head);letter-spacing:-.02em;margin:
 .milestone-phase:nth-child(4) .milestone-phase-label{color:var(--cashflow)}
 .milestone-phase-steps{display:flex;align-items:center;justify-content:space-between;gap:4px}
 .milestone-step{
-  width:29px;height:29px;flex:0 0 29px;display:inline-flex;align-items:center;justify-content:center;
+  position:relative;z-index:0;width:29px;height:29px;flex:0 0 29px;display:inline-flex;align-items:center;justify-content:center;
   border:2px solid var(--attention);border-radius:50%;background:var(--surface);color:var(--ink);
   font:700 10px/1 var(--head);cursor:pointer;transition:background-color .15s,color .15s,box-shadow .15s,transform .15s;
 }
@@ -267,16 +344,31 @@ h2{font:700 clamp(20px,2.4vw,26px)/1.2 var(--head);letter-spacing:-.02em;margin:
 .milestone-phase:nth-child(3) .milestone-step{border-color:var(--denom)}
 .milestone-phase:nth-child(4) .milestone-step{border-color:var(--cashflow)}
 .milestone-step:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(19,32,43,.14)}
-.milestone-step[aria-pressed="true"]{background:var(--attention);color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--attention) 18%,transparent)}
-.milestone-phase:nth-child(2) .milestone-step[aria-pressed="true"]{background:var(--consumption)}
-.milestone-phase:nth-child(3) .milestone-step[aria-pressed="true"]{background:var(--denom)}
-.milestone-phase:nth-child(4) .milestone-step[aria-pressed="true"]{background:var(--cashflow)}
+.milestone-step[aria-pressed="true"]:not(.is-current):not(.is-complete){background:color-mix(in srgb,var(--attention) 10%,var(--surface));box-shadow:0 0 0 2px color-mix(in srgb,var(--attention) 25%,transparent)}
+.milestone-step.is-complete{border-color:#218451;background:#e0f3e8;color:#17613a}
+.milestone-step.is-current{z-index:1;border-color:var(--attention);background:var(--attention);color:#fff;box-shadow:0 0 0 2px color-mix(in srgb,var(--attention) 24%,transparent)}
+.milestone-step.is-current::before{
+  content:'';position:absolute;inset:-7px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0deg 245deg,color-mix(in srgb,var(--attention) 48%,transparent) 285deg,var(--attention) 340deg,transparent 360deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 2px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 2px));
+  animation:milestone-ring-spin 3.5s linear infinite;
+}
+@keyframes milestone-ring-spin{to{transform:rotate(360deg)}}
 .milestone-phase-range{margin:8px 0 0;color:var(--muted);font:400 9px/1 var(--body)}
 .milestone-detail{margin-top:12px;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);min-height:75px}
-.milestone-detail-heading{display:flex;align-items:flex-start;gap:10px;margin:0;color:var(--ink);font:700 15px/1.45 var(--head)}
+.milestone-detail.is-current{border-color:color-mix(in srgb,var(--attention) 50%,var(--line));border-left:5px solid var(--attention);background:color-mix(in srgb,var(--attention) 6%,var(--surface))}
+.milestone-detail.is-complete{border-color:#9bd5b7;border-left:5px solid #218451;background:#f0faf4}
+.milestone-detail-heading{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin:0;color:var(--ink);font:700 15px/1.45 var(--head)}
 .milestone-detail-number{display:inline-flex;align-items:center;justify-content:center;min-width:78px;padding:5px 8px;border-radius:999px;background:color-mix(in srgb,var(--attention) 11%,var(--surface));color:var(--attention);font:700 9px/1 var(--head);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.milestone-detail-status{display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding:6px 10px;border-radius:999px;background:var(--bg);color:var(--muted);font:700 9px/1 var(--head);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.milestone-detail-status::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.milestone-detail-status.is-active{background:var(--attention);color:#fff}
+.milestone-detail-status.is-done{background:#218451;color:#fff}
+.milestone-active-note{margin:9px 0 0;color:var(--muted);font:600 11px/1.35 var(--body)}
 .milestone-detail-copy{margin:9px 0 0;color:var(--muted);font:400 13px/1.5 var(--body)}
 .milestone-step:focus-visible{outline:3px solid color-mix(in srgb,var(--attention) 38%,transparent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.milestone-step.is-current::before{animation:none}}
 
 .sc-scores-wrap{display:flex;flex-direction:column;gap:8px}
 .sc-scores-label{
@@ -382,65 +474,14 @@ button.score-badge:active{transform:scale(.97)}
   color:var(--cashflow);font:600 11px/1 var(--head);
 }
 
-.sc-intro-box{
-  background:var(--surface);border:1px solid var(--line);border-radius:14px;
-  padding:12px 14px;
-}
-.sc-intro-label{
-  font:700 10.5px/1 var(--head);text-transform:uppercase;letter-spacing:.06em;
-  color:var(--muted);margin-bottom:6px;
-}
 .sc-intro-text{
   margin:0;font:400 14px/1.55 var(--body);color:var(--ink);
   white-space:pre-wrap;word-break:break-word;
 }
-.sc-intro-text.clamped{
-  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;
-}
 .sc-intro-empty{margin:0;font:400 13.5px/1.5 var(--body);color:var(--muted);font-style:italic}
-.sc-toggle-btn{
-  margin-top:6px;padding:0;border:none;background:none;
-  color:var(--attention);font:600 12.5px/1 var(--head);cursor:pointer;
-}
-.sc-toggle-btn:hover{text-decoration:underline}
 .empty-state{
   grid-column:1 / -1;text-align:center;color:var(--muted);
   padding:28px;border:1px dashed var(--line);border-radius:16px;
-}
-
-/* Modal */
-.modal-backdrop{
-  position:fixed;inset:0;z-index:200;
-  background:rgba(15,23,29,.58);backdrop-filter:blur(6px);
-  display:flex;align-items:center;justify-content:center;padding:16px;
-}
-.modal-backdrop[hidden]{display:none}
-.modal-card{
-  width:min(620px,100%);max-height:85vh;display:flex;flex-direction:column;
-  background:var(--surface);border:1px solid var(--line);border-radius:22px;
-  box-shadow:0 24px 64px rgba(0,0,0,.28);overflow:hidden;
-}
-.modal-head{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
-  padding:18px 22px 14px;border-bottom:1px solid var(--line);
-}
-.modal-title{font:700 20px/1.2 var(--head);margin:0 0 6px;color:var(--ink)}
-.modal-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
-.modal-close{
-  width:34px;height:34px;border-radius:10px;border:1px solid var(--line);
-  background:var(--bg);color:var(--ink);font:700 18px/1 var(--head);
-  cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;
-}
-.modal-close:hover{border-color:var(--attention);color:var(--attention)}
-.modal-body{padding:18px 22px 22px;overflow-y:auto}
-.modal-intro-label{
-  font:700 11.5px/1 var(--head);text-transform:uppercase;letter-spacing:.05em;
-  color:var(--muted);margin-bottom:8px;
-}
-.modal-intro-text{
-  margin:0;padding:14px 16px;border-radius:14px;
-  background:var(--bg);border:1px solid var(--line);
-  color:var(--ink);font:400 15px/1.6 var(--body);white-space:pre-wrap;word-break:break-word;
 }
 
 /* Formula & JSON Info */
@@ -486,6 +527,19 @@ footer strong{color:var(--ink)}
 
   .wrap{padding:14px 10px 44px}
   .card{border-radius:18px;padding:14px;margin-bottom:14px;overflow:hidden}
+  .card.hero-banner{min-height:0;padding:18px;border-radius:18px}
+  .hero-banner::before{background:linear-gradient(180deg,rgba(1,8,20,.52),rgba(1,8,20,.15))}
+  .hero-content{max-width:100%;padding-top:78px}
+  .hero-banner .badge{max-width:calc(100% - 75px);font-size:9px;line-height:1.4}
+  .hero-banner h1{max-width:17ch;font-size:clamp(29px,8vw,38px)}
+  .hero-banner .lead{font-size:13px}
+  .hero-logo{top:13px;right:13px;width:75px;height:75px;transform:none}
+  .hero-stats{gap:11px;width:100%;margin-top:18px;padding:9px 10px;border-radius:12px}
+  .hero-stat{gap:7px;flex:1;min-width:0}
+  .hero-stat-icon{width:23px;height:23px;flex-basis:23px}
+  .hero-stat-label{font-size:9px}
+  .hero-stat-value{font-size:18px}
+  .hero-stat-divider{height:36px}
   .lead{font-size:14.5px}
 
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
@@ -504,13 +558,26 @@ footer strong{color:var(--ink)}
   .attn-box-label{font-size:8px}
   .attn-box-val{font-size:17px}
   .sc-scores{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-  .sc-profile-panel,.sc-section-panel{padding:11px}
-  .sc-attention-label{font-size:9px}
+  .sc-profile-panel{padding:2px 1px 8px}
+  .sc-attention{padding-left:9px;margin-left:6px}
+  .sc-attention-label{font-size:8px}
   .sc-attention-value{font-size:16px}
+  .score-full-label{display:none}
+  .score-short-label{display:inline}
   .sc-tag{font-size:10.5px;padding:5px 8px}
-  .sc-task{padding:10px 11px}
-  .sc-task-description{-webkit-line-clamp:2}
-  .sc-contributions .sc-scores{padding:0 10px 10px}
+  .sc-journey-banner{padding:15px;background-position:center,right 52%}
+  .sc-journey-title{max-width:34ch;margin:10px 0 6px;font-size:18px}
+  .sc-journey-message{max-width:56ch;margin-bottom:13px;font-size:12px}
+  .sc-journey-metrics{gap:11px;padding:8px 10px}
+  .sc-journey-metric{gap:7px}
+  .sc-journey-metric-icon{width:21px;height:21px;flex-basis:21px}
+  .sc-journey-metric-value{font-size:14px}
+  .sc-journey-personalized{padding:15px}
+  .sc-journey-personalized .sc-journey-title{margin-top:13px;font-size:17px}
+  .sc-journey-personalized .sc-journey-message{font-size:12px}
+  .sc-journey-personalized .sc-journey-metric-value{font-size:13px}
+  .sc-impact-icon{width:34px;height:34px;flex-basis:34px;border-radius:9px}
+  .sc-impact-icon svg{width:19px;height:19px}
   .milestone-groups{min-width:940px}
   .milestone-phase{padding:9px 10px}
   .milestone-step{width:28px;height:28px;flex-basis:28px}
@@ -520,11 +587,17 @@ footer strong{color:var(--ink)}
   .task-tile{padding:8px 10px}
   .task-tile-val{font-size:16px}
   .score-badge{font-size:11.5px;padding:5px 9px;border-radius:8px}
-  .sc-intro-box{padding:10px 12px}
-  .sc-intro-text{font-size:13.5px}
+  .sc-intro-content .sc-intro-text{font-size:13.5px}
   .two-col{grid-template-columns:1fr;gap:12px}
 }
 @media (max-width: 380px){
+  .card.hero-banner{padding:15px}
+  .hero-content{padding-top:67px}
+  .hero-logo{width:64px;height:64px;top:12px;right:12px}
+  .hero-stats{gap:8px;padding:8px}
+  .hero-stat-icon{width:19px;height:19px;flex-basis:19px}
+  .hero-stat-label{font-size:8px}
+  .hero-stat-value{font-size:16px}
   .kpi-grid{grid-template-columns:1fr}
   .sort-group{grid-template-columns:1fr}
 }
@@ -552,7 +625,7 @@ footer strong{color:var(--ink)}
     <nav class="header-nav" aria-label="Page navigation">
       <a class="header-btn" href="#overview">Overview</a>
       <a class="header-btn" href="#milestones">Milestones</a>
-      <a class="header-btn" href="#scoreboard">Contributions</a>
+      <a class="header-btn" href="recent-contributions.html">Recent Contributions</a>
       <button class="header-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
     </nav>
   </div>
@@ -560,37 +633,35 @@ footer strong{color:var(--ink)}
 
 <main class="wrap">
   <!-- Overview -->
-  <section class="card" id="overview">
-    <div class="hero-top">
-      <div>
-        <span class="badge">Attention Creation · Navier Stokes Ecosystem</span>
-        <h1>Stellar Attention Scoreboard</h1>
-        <p class="lead">
-          A collaboration between <strong>students from Stellar Institute of Technology</strong> and <strong>RanchiMall</strong>
-          to drive attention and value growth for the <strong>Navier Stokes</strong> ecosystem — a Solana token created on
-          <strong>Pump.fun</strong> with a current <strong>$407k USD market cap</strong>.
-        </p>
-      </div>
-    </div>
-
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-label">Participating Students</div>
-        <div class="kpi-value" id="kpi-students">17</div>
-        <div class="kpi-sub">Stellar Institute of Technology</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Navier Stokes Market Cap</div>
-        <div class="kpi-value cash" id="kpi-mcap">$407k USD</div>
-        <div class="kpi-sub">Solana · Pump.fun</div>
+  <section class="card hero-banner" id="overview">
+    <img class="hero-logo" src="assets/navier-stokes-logo.png" alt="Navier Stokes logo">
+    <div class="hero-content">
+      <span class="badge">Attention Creation · Navier Stokes Ecosystem</span>
+      <h1>Stellar <span class="hero-highlight">Attention</span> Scoreboard</h1>
+      <p class="lead">
+        A collaboration between <strong>students from Stellar Institute of Technology</strong> and <strong>RanchiMall</strong>
+        to drive attention and value growth for the <strong>Navier Stokes</strong> ecosystem — a Solana token created on <strong>Pump.fun</strong>.
+      </p>
+      <div class="hero-stats" aria-label="Project statistics">
+        <div class="hero-stat">
+          <svg class="hero-stat-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm6.5-3a3.5 3.5 0 1 0-1.9-6.4 5.9 5.9 0 0 1 0 5.8c.6.4 1.2.6 1.9.6ZM9 13c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5Zm6.5 1c-.5 0-1 .03-1.5.1 1.8 1 3 2.4 3 3.9v3h6v-3c0-2.2-3.3-4-7.5-4Z"/></svg>
+          <div class="hero-stat-copy"><div class="hero-stat-label">Participating Students</div><div class="hero-stat-value" id="kpi-students">17</div></div>
+        </div>
+        <span class="hero-stat-divider" aria-hidden="true"></span>
+        <div class="hero-stat">
+          <svg class="hero-stat-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 10 5.5-10 5.5L2 7.5 12 2Zm-8.1 9.3L12 15.8l8.1-4.5L22 12.5 12 18 2 12.5l1.9-1.2Zm0 5L12 20.8l8.1-4.5L22 17.5 12 23 2 17.5l1.9-1.2Z"/></svg>
+          <div class="hero-stat-copy"><div class="hero-stat-label">Navier Stokes Market Cap</div><div class="hero-stat-value" id="kpi-mcap">$407k USD</div></div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Journey Milestones -->
   <section class="card" id="milestones" aria-labelledby="milestone-heading">
-    <h2 class="milestone-section-title" id="milestone-heading">Attention to Self-Funding Milestones</h2>
-    <p class="lead milestone-lead">How we move from attention attempts to blockchain value and self-funding through RanchiMall Messenger.</p>
+    <h2 class="milestone-section-title" id="milestone-heading">Attention Tornado for First Year Computer Science Internship</h2>
+    <p class="lead milestone-lead">How we move from attention attempts to blockchain value and self-funding through RanchiMall Serverless Messenger.</p>
+    <div class="milestone-current-focus" id="milestone-current-focus"></div>
+    <div class="milestone-celebration" id="milestone-celebration" hidden aria-live="polite"></div>
     <div class="milestone-rail-scroll" aria-label="Milestone navigation">
       <div class="milestone-groups" id="milestone-groups"></div>
     </div>
@@ -599,11 +670,10 @@ footer strong{color:var(--ink)}
 
   <!-- Scoreboard -->
   <section class="card" id="scoreboard">
-    <span class="badge purple">Student Work &amp; Contributions</span>
-    <h2>Student Contributions</h2>
+    <span class="badge purple">Student Work &amp; Impacts</span>
+    <h2>Student Impacts</h2>
     <p class="lead">
-      Students began by commenting on RanchiMall’s <a href="https://x.com/ranchimallFLO/status/2129201785630072936" target="_blank" rel="noopener" style="color:var(--attention);font-weight:600;text-decoration:underline;text-underline-offset:3px;">X post</a>.
-      Explore each student’s contributions across <strong>X Text Posts</strong>, <strong>Images</strong>, <strong>Videos</strong>, <strong>Tech Discussions</strong>, and <strong>Technical Documents</strong>.
+      Explore each student’s profile and the impacts they have made.
     </p>
 
     <div class="toolbar">
@@ -620,37 +690,23 @@ footer strong{color:var(--ink)}
     <span class="badge">Reference · Self-Funding Attention Model</span>
     <h2>Attention Score Framework</h2>
     <p class="lead">
-      Each student’s <strong>Attention Score</strong> is calculated from the number of contributions in each of the five categories, using the per-category point values in students.json. The score is capped at 1,000.
+      Each student’s <strong>Attention Score</strong> is entered manually in that student’s record in students.json. It has no upper limit.
     </p>
 
-    <div class="sim-formula">Attention Score = min(1,000, Σ(category contribution count × category points))</div>
+    <div class="sim-formula">Attention Score = students.json → student.attentionScore</div>
 
     <div class="two-col">
       <div class="factor-box">
-        <h3 style="color:var(--attention);">1. Five Task Categories</h3>
-        <p>Category point values are configured in students.json. Each category count comes from its listed submissions or task counters.</p>
+        <h3 style="color:var(--attention);">1. Student Impacts</h3>
+        <p>Add each student’s impact entries to that student’s <strong>impacts</strong> array in students.json.</p>
       </div>
       <div class="factor-box">
-        <h3 style="color:var(--consumption);">2. Assigned Task XP</h3>
-        <p>The score shown on each card is capped at <strong>1,000</strong>. Assigned task XP is displayed separately and does not change this contribution score.</p>
+        <h3 style="color:var(--consumption);">2. Task comments</h3>
+        <p>Task comments are stored under each assigned task’s <strong>taskID</strong> in the student record.</p>
       </div>
     </div>
   </section>
 </main>
-
-<!-- Task Submissions Modal -->
-<div class="modal-backdrop" id="task-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-task-title">
-  <div class="modal-card">
-    <div class="modal-head">
-      <div>
-        <h3 class="modal-title" id="modal-task-title">Student Name</h3>
-        <div class="modal-meta" id="modal-task-meta"></div>
-      </div>
-      <button class="modal-close" id="modal-close-btn" type="button" aria-label="Close modal">&times;</button>
-    </div>
-    <div class="modal-body" id="modal-task-body"></div>
-  </div>
-</div>
 
 <footer>
   <strong>Owned &amp; Created by RanchiMall</strong> · In collaboration with Stellar Institute of Technology · Navier Stokes Ecosystem
@@ -674,12 +730,6 @@ footer strong{color:var(--ink)}
   });
 })();
 
-
-const TASK_DATES = {
-  'Task 1': '7 Dec 2026',
-  'Task 2': '8 Dec 2026',
-  'Task 3': '8 Dec 2026'
-};
 
 const MILESTONE_PHASES = [
   { id: 'attention', label: '1 · Attention Forms', range: '1–3', first: 1, last: 3 },
@@ -710,26 +760,66 @@ const JOURNEY_MILESTONES = [
 ];
 
 let selectedMilestone = 1;
+let currentProjectMilestoneID = 1;
+let completedProjectMilestoneIDs = [];
 
 function renderMilestoneDetail() {
   const detail = document.getElementById('milestone-detail');
   if (!detail) return;
   const text = JOURNEY_MILESTONES[selectedMilestone - 1];
+  const isComplete = completedProjectMilestoneIDs.includes(selectedMilestone);
+  const status = isComplete ? 'Done' : selectedMilestone === currentProjectMilestoneID ? 'Active' : 'Upcoming';
+  detail.classList.toggle('is-current', selectedMilestone === currentProjectMilestoneID && !isComplete);
+  detail.classList.toggle('is-complete', isComplete);
+  const currentMilestoneNote = selectedMilestone !== currentProjectMilestoneID
+    ? `<p class="milestone-active-note">Current active milestone: Milestone ${currentProjectMilestoneID}</p>`
+    : '';
   detail.innerHTML = `
     <h3 class="milestone-detail-heading">
       <span class="milestone-detail-number">Milestone ${selectedMilestone}</span>
       <span>${esc(text)}</span>
+      <span class="milestone-detail-status is-${status.toLowerCase()}">${status}</span>
     </h3>
+    ${currentMilestoneNote}
   `;
 }
 
-function renderMilestones() {
+function renderMilestones(meta = {}, students = []) {
   const groups = document.getElementById('milestone-groups');
   if (!groups) return;
+  const requestedCurrent = Number(meta.currentMilestoneID);
+  currentProjectMilestoneID = requestedCurrent >= 1 && requestedCurrent <= JOURNEY_MILESTONES.length ? requestedCurrent : 1;
+  completedProjectMilestoneIDs = Array.isArray(meta.completedMilestoneIDs)
+    ? meta.completedMilestoneIDs.map(Number).filter(id => id >= 1 && id <= JOURNEY_MILESTONES.length)
+    : [];
+  selectedMilestone = currentProjectMilestoneID;
+
+  const focus = document.getElementById('milestone-current-focus');
+  if (focus) focus.innerHTML = `<span class="milestone-current-badge">Current project focus · ${currentProjectMilestoneID}</span><span class="milestone-current-text">${esc(JOURNEY_MILESTONES[currentProjectMilestoneID - 1])}</span>`;
+
+  const celebration = document.getElementById('milestone-celebration');
+  const latestCompleted = Math.max(0, ...completedProjectMilestoneIDs);
+  if (celebration && latestCompleted) {
+    const contributors = students
+      .filter(student => Array.isArray(student.milestoneProgress) && student.milestoneProgress.some(item => Number(item.milestoneID) === latestCompleted && item.status === 'done'))
+      .map(student => String(student.name || '').trim()).filter(Boolean);
+    const contributionText = contributors.length
+      ? `Contributors: ${contributors.join(', ')}`
+      : 'Student contributions to this milestone can be added in each student record.';
+    celebration.hidden = false;
+    celebration.innerHTML = `<span class="milestone-celebration-title">Milestone ${latestCompleted} complete · ${esc(JOURNEY_MILESTONES[latestCompleted - 1])}</span><span class="milestone-celebration-copy">${esc(contributionText)}</span>`;
+  } else if (celebration) {
+    celebration.hidden = true;
+    celebration.innerHTML = '';
+  }
+
   groups.innerHTML = MILESTONE_PHASES.map(phase => {
     const buttons = JOURNEY_MILESTONES.slice(phase.first - 1, phase.last).map((text, index) => {
       const number = phase.first + index;
-      return `<button type="button" class="milestone-step" data-milestone-id="${number}" aria-label="Show milestone ${number}: ${esc(text)}" aria-pressed="${number === selectedMilestone}">${number}</button>`;
+      const completeClass = completedProjectMilestoneIDs.includes(number) ? ' is-complete' : '';
+      const currentClass = number === currentProjectMilestoneID ? ' is-current' : '';
+      const status = completedProjectMilestoneIDs.includes(number) ? 'done' : number === currentProjectMilestoneID ? 'active' : 'upcoming';
+      return `<button type="button" class="milestone-step${completeClass}${currentClass}" data-milestone-id="${number}" aria-label="Show milestone ${number} (${status}): ${esc(text)}" aria-pressed="${number === selectedMilestone}" aria-current="${number === currentProjectMilestoneID ? 'step' : 'false'}">${number}</button>`;
     }).join('');
     return `<section class="milestone-phase" aria-label="${esc(phase.label)}">
       <h3 class="milestone-phase-label">${esc(phase.label)}</h3>
@@ -749,21 +839,20 @@ document.getElementById('milestone-groups').addEventListener('click', event => {
   });
   renderMilestoneDetail();
 });
-renderMilestones();
-
 // Fallback data if opened via file:// where fetch('students.json') is blocked by browser CORS
 const FALLBACK_DATA = {
   meta: {
     marketCapUsd: 407000,
     lastUpdated: '2026-12-06',
-    attentionScorePoints: { xPosts: 10, images: 10, videos: 10, techDiscussions: 10, technicalDocuments: 10 },
-    interestOptions: ['Coding', 'Social Media', 'Video Making'],
-    achievementOptions: ['7 Day Streak', 'Code Master', 'Builder', 'Entrepreneur', 'AI', 'Visual Creator']
+    interestOptions: ['Coding', 'Social Media', 'Video Making', 'Code Master', 'Builder', 'Entrepreneur', 'Visual Creator'],
+    achievementOptions: ['7 Day Streak', 'Code Master', 'Builder', 'Entrepreneur', 'AI', 'Visual Creator'],
+    taskCatalog: [{ taskID: 'task-001', title: 'Find high value Blockchain points for RanchiMall Messenger' }]
   },
   students: Array.from({ length: 17 }, (_, i) => ({
     id: i + 1,
     name: `Student ${i + 1}`,
     xHandle: `@student${i + 1}`,
+    attentionScore: 0,
     manualScore: 0,
     views: 0,
     commentUrl: ''
@@ -800,36 +889,11 @@ function isRealHandle(handle) {
   return Boolean(clean && !/^student\d+$/i.test(clean));
 }
 
-function parseTaskEntry(raw, fallbackScore, fallbackUrl) {
-  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
-    const score = Number(raw.score) || 0;
-    const counts = raw.counts && typeof raw.counts === 'object' && !Array.isArray(raw.counts)
-      ? Object.entries(raw.counts).map(([task, count]) => ({
-          task: String(task),
-          count: Number(count) || 0
-        }))
-      : [];
-    const links = Array.isArray(raw.links)
-      ? raw.links
-          .map(l => typeof l === 'string'
-            ? { title: 'View Submission', url: l }
-            : { title: l?.title || 'View Submission', url: l?.url || '' })
-          .filter(l => String(l.url || '').trim())
-      : [];
-    const displayCount = counts.length > 0
-      ? counts.reduce((sum, c) => sum + c.count, 0)
-      : links.length;
-    return { score, counts, links, displayCount };
-  }
-  const score = Number(raw ?? fallbackScore) || 0;
-  const links = fallbackUrl ? [{ title: 'X Post', url: fallbackUrl }] : [];
-  return { score, counts: [], links, displayCount: links.length };
-}
-
 function render() {
   const allStudents = Array.isArray(appData.students) ? appData.students : [];
   const students = allStudents.filter(isStudentPopulated);
   const meta = appData.meta || {};
+  renderMilestones(meta, students);
 
   // KPIs
   document.getElementById('kpi-students').textContent = students.length;
@@ -838,25 +902,7 @@ function render() {
     ? `$${(mcap / 1000).toFixed(0)}k USD`
     : `$${formatNum(mcap)} USD`;
 
-  const TASK_META = [
-    { key: 'xPosts', label: 'X Text Posts' },
-    { key: 'images', label: 'Images' },
-    { key: 'videos', label: 'Videos' },
-    { key: 'techDiscussions', label: 'Tech Discussions' },
-    { key: 'technicalDocuments', label: 'Technical Documents' }
-  ];
-  const scorePoints = meta.attentionScorePoints || {};
-
-  const getTasks = s => {
-    const t = s.tasks || {};
-    return {
-      xPosts: parseTaskEntry(t.xPosts, s.manualScore, s.commentUrl),
-      images: parseTaskEntry(t.images, 0, ''),
-      videos: parseTaskEntry(t.videos, 0, ''),
-      techDiscussions: parseTaskEntry(t.techDiscussions, 0, ''),
-      technicalDocuments: parseTaskEntry(t.technicalDocuments, 0, '')
-    };
-  };
+  const taskCatalog = Array.isArray(meta.taskCatalog) ? meta.taskCatalog : [];
 
   // Filter
   const q = searchQuery.trim().toLowerCase();
@@ -879,24 +925,8 @@ function render() {
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
 
-  function taskPill(studentId, key, label, entry) {
-    const count = entry.displayCount;
-    const cls = count > 0 ? 'task-tile has-pts' : 'task-tile';
-    return `
-      <button type="button" class="${cls}" data-task-student="${esc(studentId)}" data-task-key="${esc(key)}">
-        <span class="task-tile-name">${esc(label)}</span>
-        <span class="task-tile-val">${formatNum(count)}</span>
-      </button>
-    `;
-  }
-
   grid.innerHTML = filtered.map(s => {
-    const t = getTasks(s);
-    const contributionCount = TASK_META.reduce((sum, item) => sum + Math.max(0, t[item.key].displayCount), 0);
-    const earnedScore = Math.min(1000, TASK_META.reduce((sum, item) => {
-      const points = Math.max(0, Number(scorePoints[item.key] ?? 10) || 0);
-      return sum + Math.max(0, t[item.key].displayCount) * points;
-    }, 0));
+    const attentionScore = Number(s.attentionScore) || 0;
     const hasHandle = isRealHandle(s.xHandle);
     const handle = hasHandle
       ? (String(s.xHandle).trim().startsWith('@') ? String(s.xHandle).trim() : `@${String(s.xHandle).trim()}`)
@@ -910,23 +940,106 @@ function render() {
       : '';
 
     const interests = Array.isArray(s.interests) ? s.interests.map(tag => String(tag || '').trim()).filter(Boolean) : [];
-    const achievements = Array.isArray(s.achievements) ? s.achievements.map(tag => String(tag || '').trim()).filter(Boolean) : [];
     const tagsHtml = tags => tags.map(tag => `<span class="sc-tag">${esc(tag)}</span>`).join('');
-    const task = s.assignedTask && typeof s.assignedTask === 'object' ? s.assignedTask : {};
-    const assignedTaskHtml = String(task.title || task.description || '').trim()
-      ? `<section class="sc-task" aria-label="Today's assigned task">
-          <div class="sc-section-title">Today's Assigned Task</div>
-          ${task.title ? `<h3 class="sc-task-title">${esc(task.title)}</h3>` : ''}
-          ${task.description ? `<p class="sc-task-description">${esc(task.description)}</p>` : ''}
-          ${(task.duration || task.xpReward !== undefined) ? `<div class="sc-task-meta"><span>${esc(task.duration || '')}</span><span class="sc-task-xp">${task.xpReward !== undefined ? `+${formatNum(task.xpReward)} XP` : ''}</span></div>` : ''}
-        </section>`
+    const milestoneProgress = Array.isArray(s.milestoneProgress) ? s.milestoneProgress : [];
+    const activeStudentMilestone = milestoneProgress.filter(item => item?.status === 'active').sort((a, b) => Number(b.milestoneID) - Number(a.milestoneID))[0];
+    const completedStudentMilestones = milestoneProgress.filter(item => item?.status === 'done').map(item => Number(item.milestoneID)).filter(id => id >= 1 && id <= JOURNEY_MILESTONES.length).sort((a, b) => a - b);
+    const journeyMilestoneID = Number(activeStudentMilestone?.milestoneID || completedStudentMilestones.at(-1) || currentProjectMilestoneID);
+    const journeyStatus = activeStudentMilestone ? 'Active' : completedStudentMilestones.length ? 'Done' : 'Active';
+    const assignedTasks = Array.isArray(s.assignedTasks) ? s.assignedTasks : [];
+    const impacts = Array.isArray(s.impacts)
+      ? s.impacts.filter(impact => impact && typeof impact === 'object' && (String(impact.title || '').trim() || String(impact.description || '').trim()))
+      : [];
+    const journeyTitle = JOURNEY_MILESTONES[journeyMilestoneID - 1] || JOURNEY_MILESTONES[0];
+    const journeyMessage = 'You’re contributing ideas and explorations that help build what’s next with RanchiMall.';
+    const normalizedName = String(s.name || '').trim().toLowerCase();
+    const firstName = normalizedName === 'mohammad shaikh' ? 'Mohammed' : (String(s.name || '').trim().split(/\s+/)[0] || 'Student');
+    const hasAssignedTask = assignedTasks.some(assignment => {
+      const taskID = String(assignment?.taskID || '').trim();
+      return taskID && taskID !== 'task-001';
+    });
+    let personalJourneyTitle = '';
+    let personalJourneyMessage = '';
+    let emphasizeJourneyMessage = false;
+    if (normalizedName === 'taha choudhary') {
+      personalJourneyTitle = 'Taha, your journey has begun.';
+      personalJourneyMessage = 'Your explorations into serverless databases and peer-to-peer Android applications are now part of our first milestone.';
+    } else if (normalizedName === 'mohammad shaikh') {
+      personalJourneyTitle = 'Mohammed, your journey has begun.';
+      personalJourneyMessage = 'Your first opportunity to contribute is to deliver the iOS app for serverless Messenger.';
+    } else if (normalizedName === 'divya mhatre') {
+      personalJourneyTitle = 'Divya, your journey has begun.';
+      personalJourneyMessage = 'Your first opportunity to contribute is to deliver the iOS app for serverless Messenger.';
+    } else if (normalizedName === 'chhaya singh') {
+      personalJourneyTitle = 'Chhaya, your journey has begun.';
+      personalJourneyMessage = 'Your journey has begun. Your first opportunity to contribute is to deliver the Short Skit for serverless Messenger.';
+      emphasizeJourneyMessage = true;
+    } else if (!hasAssignedTask) {
+      personalJourneyTitle = `${firstName}, your journey has begun.`;
+      personalJourneyMessage = 'Explore what we’re building and find where you can contribute.';
+    }
+    const journeyHtml = personalJourneyTitle
+      ? `<section class="sc-journey-banner sc-journey-personalized" aria-label="${esc(firstName)}’s journey progress">
+      <div class="sc-journey-kicker"><span>Your Journey</span><span class="sc-journey-active">${esc(journeyStatus)}</span></div>
+      <h3 class="sc-journey-title">${esc(personalJourneyTitle)}</h3>
+      <p class="sc-journey-message">${emphasizeJourneyMessage ? `<strong>${esc(personalJourneyMessage)}</strong>` : esc(personalJourneyMessage)}</p>
+      <div class="sc-journey-rule" aria-hidden="true"></div>
+      <div class="sc-journey-metrics">
+        <div class="sc-journey-metric"><svg class="sc-journey-metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4m0 1h13l-2.5 4L18 13H5"/></svg><div class="sc-journey-metric-copy"><span class="sc-journey-metric-value">Milestone ${journeyMilestoneID}</span><span class="sc-journey-metric-label">${esc(journeyStatus)}</span></div></div>
+        <span class="sc-journey-divider" aria-hidden="true"></span>
+        <div class="sc-journey-metric"><svg class="sc-journey-metric-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 10 5.5-10 5.5L2 7.5 12 2Zm-8.1 9.3L12 15.8l8.1-4.5L22 12.5 12 18 2 12.5l1.9-1.2Zm0 5L12 20.8l8.1-4.5L22 17.5 12 23 2 17.5l1.9-1.2Z"/></svg><div class="sc-journey-metric-copy"><span class="sc-journey-metric-value">${formatNum(impacts.length)} Contributions</span></div></div>
+      </div>
+    </section>`
+      : `<section class="sc-journey-banner" aria-label="Your journey progress">
+      <div class="sc-journey-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.6V20"/></svg><span>Your Journey</span></div>
+      <h3 class="sc-journey-title">Milestone ${journeyMilestoneID}: ${esc(journeyTitle)}</h3>
+      <p class="sc-journey-message">${esc(journeyMessage)}</p>
+      <div class="sc-journey-metrics">
+        <div class="sc-journey-metric"><svg class="sc-journey-metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4m0 1h13l-2.5 4L18 13H5"/></svg><div class="sc-journey-metric-copy"><span class="sc-journey-metric-value">Milestone ${journeyMilestoneID}</span><span class="sc-journey-metric-label">${esc(journeyStatus)}</span></div></div>
+        <span class="sc-journey-divider" aria-hidden="true"></span>
+        <div class="sc-journey-metric"><svg class="sc-journey-metric-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 10 5.5-10 5.5L2 7.5 12 2Zm-8.1 9.3L12 15.8l8.1-4.5L22 12.5 12 18 2 12.5l1.9-1.2Zm0 5L12 20.8l8.1-4.5L22 17.5 12 23 2 17.5l1.9-1.2Z"/></svg><div class="sc-journey-metric-copy"><span class="sc-journey-metric-value">${formatNum(impacts.length)}</span><span class="sc-journey-metric-label">Impacts</span></div></div>
+      </div>
+    </section>`;
+    const impactContentHtml = impacts.length
+      ? impacts.map((impact, index) => {
+          const title = String(impact.title || `Impact ${index + 1}`);
+          const description = String(impact.description || '').trim();
+          const milestoneID = Number(impact.milestoneID);
+          const milestoneTag = milestoneID >= 1 && milestoneID <= JOURNEY_MILESTONES.length
+            ? `<span class="sc-milestone-tag">Milestone ${milestoneID}</span>`
+            : '';
+          return `<article class="sc-impact-item"><span class="sc-impact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 10 5.5-10 5.5L2 7.5 12 2Zm-8.1 9.3L12 15.8l8.1-4.5L22 12.5 12 18 2 12.5l1.9-1.2Zm0 5L12 20.8l8.1-4.5L22 17.5 12 23 2 17.5l1.9-1.2Z"/></svg></span><div class="sc-impact-body"><div class="sc-impact-heading-row"><h3 class="sc-impact-title">${esc(title)}</h3>${milestoneTag}</div>${description ? `<p class="sc-impact-description">${esc(description)}</p>` : ''}</div></article>`;
+        }).join('')
+      : '<p class="sc-impact-empty">No impacts added yet.</p>';
+    const assignedTaskHtml = assignedTasks.length
+      ? `<details class="sc-accordion sc-task">
+          <summary><svg class="sc-accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M8.5 13l2.2 2.2 4.8-5"/></svg><span class="sc-accordion-label">Tasks</span></summary>
+          <div class="sc-task-content">
+            ${assignedTasks.map((assignment, index) => {
+              const taskId = String(assignment?.taskID || '');
+              const definition = taskCatalog.find(item => String(item.taskID) === taskId);
+              const title = String(assignment?.title || definition?.title || (taskId ? `Task ${taskId}` : 'Untitled task'));
+              const taskMilestoneID = Number(assignment?.milestoneID || definition?.milestoneID);
+              const taskMilestoneNote = taskMilestoneID >= 1 && taskMilestoneID <= JOURNEY_MILESTONES.length
+                ? `<p class="sc-task-milestone">Supports milestone ${taskMilestoneID}: ${esc(JOURNEY_MILESTONES[taskMilestoneID - 1])}</p>`
+                : '';
+              const comments = Array.isArray(assignment?.comments) ? assignment.comments : [];
+              const commentsHtml = comments.length
+                ? `<div class="sc-comment-list">${comments.map(comment => {
+                    const text = typeof comment === 'string' ? comment : String(comment?.text || comment?.body || '');
+                    const author = typeof comment === 'object' && comment ? String(comment.author || '') : '';
+                    return text.trim() ? `<p class="sc-comment">${author ? `<strong>${esc(author)}: </strong>` : ''}${esc(text)}</p>` : '';
+                  }).join('')}</div>`
+                : '<p class="sc-comments-empty">No comments added yet.</p>';
+              return `<article class="sc-task-item" data-task-id="${esc(taskId)}"><h3 class="sc-task-title">${esc(title)}</h3>${taskMilestoneNote}<div class="sc-task-comments"><h4 class="sc-task-comments-title">Comments</h4>${commentsHtml}</div></article>`;
+            }).join('')}
+          </div>
+        </details>`
       : '';
 
     const introText = String(s.intro || '').trim();
-    const isLongIntro = introText.length > 190 || (introText.match(/\n/g) || []).length >= 3;
-    const introHtml = introText
-      ? `<p class="sc-intro-text${isLongIntro ? ' clamped' : ''}">${esc(introText)}</p>${isLongIntro ? '<button class="sc-toggle-btn" type="button" data-toggle-intro>Show more ▾</button>' : ''}`
-      : `<p class="sc-intro-empty">No introduction shared yet.</p>`;
+    const introPreview = introText.replace(/\s+/g, ' ').trim();
+    const introSummary = introPreview ? (introPreview.length > 58 ? `${introPreview.slice(0, 58).trimEnd()}…` : introPreview) : 'No introduction shared yet.';
 
     return `
       <article class="student-card">
@@ -940,129 +1053,28 @@ function render() {
                 ${floAddressHtml}
               </div>
             </div>
+            <div class="sc-attention">
+              <span class="sc-attention-label score-full-label">Attention Score</span>
+              <span class="sc-attention-label score-short-label">Score</span>
+              <span class="sc-attention-value">${formatNum(attentionScore)}</span>
+            </div>
           </div>
-          <div class="sc-attention" style="margin-top:13px">
-            <span class="sc-attention-label">Attention Score</span>
-            <span class="sc-attention-value">${formatNum(earnedScore)} / 1,000</span>
-          </div>
-          <div class="sc-progress" role="progressbar" aria-label="Attention Score" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="${earnedScore}"><div class="sc-progress-fill" style="width:${earnedScore / 10}%"></div></div>
-          <div class="sc-section-title">Interests</div>
-          <div class="sc-tag-list">${tagsHtml(interests)}</div>
+          <div class="sc-interest-row"><span class="sc-section-title">Interests:</span><div class="sc-tag-list">${tagsHtml(interests)}</div></div>
         </div>
-        ${achievements.length ? `<section class="sc-section-panel sc-achievements"><h3 class="sc-section-title">Achievements</h3><div class="sc-tag-list">${tagsHtml(achievements)}</div></section>` : ''}
+        ${journeyHtml}
         ${assignedTaskHtml}
-        <details class="sc-contributions">
-          <summary><span><strong>Contributions</strong><span class="sc-contrib-hint">${formatNum(contributionCount)} across 5 categories · tap to view details</span></span></summary>
-          <div class="sc-scores">${TASK_META.map(m => taskPill(s.id, m.key, m.label, t[m.key])).join('')}</div>
+        <details class="sc-accordion sc-impacts">
+          <summary><svg class="sc-accordion-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-7.7 9.1L12 16.4l7.7-4.3L21 13.5l-9 5-9-5 1.3-1.4Zm0 5L12 21.4l7.7-4.3L21 18.5l-9 5-9-5 1.3-1.4Z"/></svg><span class="sc-accordion-label">Impacts Made</span></summary>
+          <div class="sc-impact-content">${impactContentHtml}</div>
         </details>
-        <div class="sc-intro-box">
-          <div class="sc-intro-label">WhatsApp Intro</div>
-          ${introHtml}
-        </div>
+        <details class="sc-accordion sc-intro-accordion">
+          <summary><svg class="sc-accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="sc-accordion-label">Intern Introduction</span><span class="sc-intro-preview">${esc(introSummary)}</span></summary>
+          <div class="sc-intro-content">${introText ? `<p class="sc-intro-text">${esc(introText)}</p>` : '<p class="sc-intro-empty">No introduction shared yet.</p>'}</div>
+        </details>
       </article>
     `;
   }).join('');
 }
-
-const taskModal = document.getElementById('task-modal');
-function openTaskModal(studentId, taskKey) {
-  const students = Array.isArray(appData.students) ? appData.students : [];
-  const s = students.find(item => String(item.id) === String(studentId));
-  if (!s) return;
-
-  const labels = {
-    xPosts: 'X Text Posts',
-    images: 'Images',
-    videos: 'Videos',
-    techDiscussions: 'Tech Discussions',
-    technicalDocuments: 'Technical Documents'
-  };
-  const label = labels[taskKey] || taskKey;
-
-  const raw = (s.tasks || {})[taskKey];
-  const entry = parseTaskEntry(
-    raw,
-    taskKey === 'xPosts' ? s.manualScore : 0,
-    taskKey === 'xPosts' ? s.commentUrl : ''
-  );
-
-  document.getElementById('modal-task-title').textContent = `${s.name || 'Student'} — ${label}`;
-  const isCounter = entry.counts.length > 0;
-  const totalCount = entry.displayCount;
-  const unitLabel = isCounter
-    ? (totalCount === 1 ? 'Message' : 'Messages')
-    : (totalCount === 1 ? 'Contribution' : 'Contributions');
-
-  document.getElementById('modal-task-meta').innerHTML = `
-    <span class="score-badge ${totalCount > 0 ? 'manual' : 'task-zero'}">${formatNum(totalCount)} ${unitLabel}</span>
-  `;
-
-  const body = document.getElementById('modal-task-body');
-  if (isCounter) {
-    body.innerHTML = `
-      <div class="task-links-list">
-        ${entry.counts.map(item => `
-          <div class="task-link-item">
-            <div class="task-link-info">
-              <div class="task-link-title">${esc(item.task)}</div>
-              ${TASK_DATES[item.task] ? `<div class="task-link-url">${esc(TASK_DATES[item.task])}</div>` : ''}
-            </div>
-            <span class="task-link-badge">${formatNum(item.count)}</span>
-          </div>
-        `).join('')}
-      </div>
-    `;
-  } else if (!entry.links.length) {
-    body.innerHTML = `<p class="task-empty">No links or documents added yet for <strong>${esc(label)}</strong>.</p>`;
-  } else {
-    body.innerHTML = `
-      <div class="task-links-list">
-        ${entry.links.map((item, i) => {
-          const isPdf = /\.pdf(\?|#|$)/i.test(item.url) || taskKey === 'technicalDocuments';
-          return `
-            <a class="task-link-item" href="${esc(item.url)}" target="_blank" rel="noopener">
-              <div class="task-link-info">
-                <div class="task-link-title">${esc(item.title || `${label} #${i + 1}`)}</div>
-                ${isPdf ? '' : `<div class="task-link-url">${esc(item.url)}</div>`}
-              </div>
-              <span class="task-link-badge">${isPdf ? 'Open PDF' : 'View Post'}</span>
-            </a>
-          `;
-        }).join('')}
-      </div>
-    `;
-  }
-
-  taskModal.hidden = false;
-  document.body.style.overflow = 'hidden';
-}
-
-function closeTaskModal() {
-  taskModal.hidden = true;
-  document.body.style.overflow = '';
-}
-
-document.getElementById('students-grid').addEventListener('click', e => {
-  const taskBtn = e.target.closest('[data-task-student]');
-  if (taskBtn) {
-    openTaskModal(taskBtn.dataset.taskStudent, taskBtn.dataset.taskKey);
-    return;
-  }
-  const btn = e.target.closest('[data-toggle-intro]');
-  if (!btn) return;
-  const textEl = btn.previousElementSibling;
-  if (!textEl) return;
-  const expanded = !textEl.classList.toggle('clamped');
-  btn.textContent = expanded ? 'Show less ▴' : 'Show more ▾';
-});
-
-document.getElementById('modal-close-btn').addEventListener('click', closeTaskModal);
-taskModal.addEventListener('click', e => {
-  if (e.target === taskModal) closeTaskModal();
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !taskModal.hidden) closeTaskModal();
-});
 
 async function loadStudentsJson() {
   try {
